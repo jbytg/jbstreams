@@ -1182,8 +1182,8 @@
         <button
           id="openSettingsBtn"
           type="button"
-          class="h-9 px-2.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-cyanGlow/60 text-zinc-300 hover:text-cyan-300 flex items-center gap-1.5 text-xs font-semibold shrink-0 transition"
-          title="Connect library"
+          class="hidden h-9 w-9 sm:w-auto sm:px-2.5 rounded-xl bg-zinc-900 border border-amber-400/50 hover:border-cyanGlow/70 text-amber-200 hover:text-white flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0 transition whitespace-nowrap relative"
+          title="Connect TMDB API Key"
         >
           <i data-lucide="settings" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Connect</span>
@@ -1878,21 +1878,46 @@
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
       }
 
-      function updateSettingsButtonVisibility() {
+      let _proxyKeyReady = null; // null = checking, true = key found & working, false = missing/unavailable
+
+      function updateSettingsButtonVisibility(forceShow) {
         const btn = document.getElementById('openSettingsBtn');
         if (!btn) return;
+        const keyAvailable = !forceShow && (Boolean(state.tmdbKey) || _proxyKeyReady === true);
+        if (keyAvailable) {
+          btn.classList.add('hidden');
+          return;
+        }
+        if (_proxyKeyReady === null && !state.tmdbKey && hasProxy() && !forceShow) {
+          btn.classList.add('hidden');
+          return;
+        }
         btn.classList.remove('hidden');
-        const connected = hasTmdbAccess();
-        btn.className = `h-9 w-9 sm:w-auto sm:px-2.5 rounded-xl border flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0 transition whitespace-nowrap relative ${
-          connected
-            ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300 hover:bg-emerald-500/25'
-            : 'bg-zinc-900 border-amber-400/50 text-amber-200 hover:border-cyanGlow/70 hover:text-white'
-        }`;
-        btn.innerHTML = connected
-          ? '<span class="absolute top-1.5 right-1.5 sm:static w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span><span class="hidden sm:inline">TMDB</span><i data-lucide="settings" class="w-4 h-4 sm:w-3.5 sm:h-3.5 opacity-85"></i>'
-          : '<span class="absolute top-1.5 right-1.5 sm:static w-2 h-2 rounded-full bg-amber-400"></span><span class="hidden sm:inline">Connect</span><i data-lucide="settings" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>';
-        btn.title = connected ? 'TMDB Connected (click to manage key)' : 'Connect TMDB API Key';
+        btn.className = 'h-9 w-9 sm:w-auto sm:px-2.5 rounded-xl border border-amber-400/50 bg-zinc-900 text-amber-200 hover:border-cyanGlow/70 hover:text-white flex items-center justify-center gap-1.5 text-xs font-semibold shrink-0 transition whitespace-nowrap relative';
+        btn.innerHTML = '<span class="absolute top-1.5 right-1.5 sm:static w-2 h-2 rounded-full bg-amber-400"></span><span class="hidden sm:inline">Connect</span><i data-lucide="settings" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>';
+        btn.title = 'Connect TMDB API Key';
         if (window.lucide) lucide.createIcons();
+      }
+
+      async function checkProxyKeyAvailability() {
+        if (state.tmdbKey) {
+          _proxyKeyReady = true;
+          updateSettingsButtonVisibility();
+          return true;
+        }
+        if (!hasProxy()) {
+          _proxyKeyReady = false;
+          updateSettingsButtonVisibility(true);
+          return false;
+        }
+        try {
+          const res = await tmdbFetch('/configuration');
+          _proxyKeyReady = res.ok;
+        } catch (e) {
+          _proxyKeyReady = false;
+        }
+        updateSettingsButtonVisibility(!_proxyKeyReady);
+        return _proxyKeyReady;
       }
 
       // Universal TMDB fetch supporting BOTH v3 API Keys and v4 Bearer Read Access Tokens
@@ -2142,7 +2167,15 @@
               tmdbFetch('/tv/popular?page=1'),
               tmdbFetch('/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=1')
             ]);
-            if (npRes.ok) { const d = await npRes.json(); state.latestItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'movie')); }
+            if (npRes.ok) {
+              _proxyKeyReady = true;
+              updateSettingsButtonVisibility();
+              const d = await npRes.json();
+              state.latestItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'movie'));
+            } else if (npRes.status === 401 || npRes.status === 500) {
+              _proxyKeyReady = false;
+              updateSettingsButtonVisibility(true);
+            }
             if (trRes.ok) { const d = await trRes.json(); state.topRatedItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'movie')); }
             if (tvRes.ok) { const d = await tvRes.json(); state.homeTvItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'tv')); }
             if (anRes.ok) { const d = await anRes.json(); state.homeAnimeItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'tv')); }
@@ -3652,6 +3685,7 @@
 
       // Init
       updateSettingsButtonVisibility();
+      checkProxyKeyAvailability();
       updateWatchlistBadge();
       renderGenreFilters();
       renderContinueWatching();
