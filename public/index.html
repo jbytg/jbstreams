@@ -1916,9 +1916,9 @@
           const saved = loadJson('jb_auto_fallback', true);
           return typeof saved === 'boolean' ? saved : true;
         })(),
-        popupShield: (() => {
-          const saved = loadJson('jb_popup_shield_v2', false);
-          return typeof saved === 'boolean' ? saved : false;
+        popupShieldMode: (() => {
+          const saved = loadJson('jb_popup_shield_mode', 'auto');
+          return ['auto', 'on', 'off'].includes(saved) ? saved : 'auto';
         })(),
         activeServer: 'Sirius',
         watchlist: loadJson('jb_watchlist', []),
@@ -2051,14 +2051,14 @@
       }
 
       const MAIN_SERVERS = [
-        { id: 'server1', code: '01', name: 'Nova', badge: '4K', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-sky-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-sky-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Built-in multi-source player. Choose quality & streams in video settings.', pingLabel: 'Fast Stream Engine', pingUrl: 'https://bingeapi.st/embed/movie/550' },
-        { id: 'server2', code: '02', name: 'Orion', badge: '1080p', badgeCls: 'bg-cyan-500/20 border-cyan-400/30 text-cyan-200', tagCls: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300', ring: 'border-cyan-400/60 shadow-lg shadow-cyan-500/15', desc: 'Auto-updating library with 50+ subtitle languages and smooth playback.', pingLabel: 'Direct Embed', pingUrl: 'https://vidsrc.mov/embed/movie/550' },
-        { id: 'server3', code: '03', name: 'Pulse', badge: 'HD', badgeCls: 'bg-indigo-500/20 border-indigo-400/30 text-indigo-200', tagCls: 'bg-indigo-500/20 border-indigo-400/40 text-indigo-300', ring: 'border-indigo-400/60 shadow-lg shadow-indigo-500/15', desc: 'Sleek customizable player with automatic resume (uses TMDB IDs).', pingLabel: 'Direct Embed', pingUrl: 'https://vidlink.pro/movie/550' },
-        { id: 'server4', code: '04', name: 'Vortex', badge: '1080p', badgeCls: 'bg-sky-500/20 border-sky-400/30 text-sky-200', tagCls: 'bg-sky-500/20 border-sky-400/40 text-sky-300', ring: 'border-sky-400/60 shadow-lg shadow-sky-500/15', desc: 'Fast browser-native player supporting movies, series, and anime.', pingLabel: 'Direct Embed', pingUrl: 'https://vidfast.pro/movie/550' },
-        { id: 'server5', code: '05', name: 'Atlas', badge: 'HD', badgeCls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-200', tagCls: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300', ring: 'border-emerald-400/60 shadow-lg shadow-emerald-500/15', desc: 'Multi-server player supporting movies & TV with custom subtitles.', pingLabel: 'Direct Embed', pingUrl: 'https://embedmaster.link/movie/550' },
-        { id: 'server6', code: '06', name: 'Lyra', badge: 'HD', badgeCls: 'bg-purple-500/20 border-purple-400/30 text-purple-200', tagCls: 'bg-purple-500/20 border-purple-400/40 text-purple-300', ring: 'border-purple-400/60 shadow-lg shadow-purple-500/15', desc: 'Reliable mirror player supporting both movies and TV episodes.', pingLabel: 'Direct Embed', pingUrl: 'https://www.2embed.cc/embed/550' },
-        { id: 'server8', code: '07', name: 'Echo', badge: 'Multi', badgeCls: 'bg-rose-500/20 border-rose-400/30 text-rose-200', tagCls: 'bg-rose-500/20 border-rose-400/40 text-rose-300', ring: 'border-rose-400/60 shadow-lg shadow-rose-500/15', desc: 'Multi-language player supporting movies, series, and anime (TMDB & IMDb). Switch audio in player settings.', pingLabel: 'Multi-Lang', pingUrl: 'https://www.viduki.net/2/movie/550' },
-        { id: 'server9', code: '08', name: 'Zephyr', badge: 'Auto', badgeCls: 'bg-amber-500/20 border-amber-400/30 text-amber-200', tagCls: 'bg-amber-500/20 border-amber-400/40 text-amber-300', ring: 'border-amber-400/60 shadow-lg shadow-amber-500/15', desc: 'Fast auto-embed player supporting movies and TV episodes by TMDB or IMDb ID.', pingLabel: 'Direct Embed', pingUrl: 'https://autoembed.me/movie/tmdb/550' }
+        { id: 'server1', code: '01', name: 'Nova', sandboxSafe: true, badge: '4K', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-sky-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-sky-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Built-in multi-source player. Choose quality & streams in video settings.', pingLabel: 'Fast Stream Engine', pingUrl: 'https://bingeapi.st/embed/movie/550' },
+        { id: 'server2', code: '02', name: 'Orion', sandboxSafe: false, badge: '1080p', badgeCls: 'bg-cyan-500/20 border-cyan-400/30 text-cyan-200', tagCls: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300', ring: 'border-cyan-400/60 shadow-lg shadow-cyan-500/15', desc: 'Auto-updating library with 50+ subtitle languages and smooth playback.', pingLabel: 'Direct Embed', pingUrl: 'https://vidsrc.mov/embed/movie/550' },
+        { id: 'server3', code: '03', name: 'Pulse', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-indigo-500/20 border-indigo-400/30 text-indigo-200', tagCls: 'bg-indigo-500/20 border-indigo-400/40 text-indigo-300', ring: 'border-indigo-400/60 shadow-lg shadow-indigo-500/15', desc: 'Sleek customizable player with automatic resume (uses TMDB IDs).', pingLabel: 'Direct Embed', pingUrl: 'https://vidlink.pro/movie/550' },
+        { id: 'server4', code: '04', name: 'Vortex', sandboxSafe: false, badge: '1080p', badgeCls: 'bg-sky-500/20 border-sky-400/30 text-sky-200', tagCls: 'bg-sky-500/20 border-sky-400/40 text-sky-300', ring: 'border-sky-400/60 shadow-lg shadow-sky-500/15', desc: 'Fast browser-native player supporting movies, series, and anime.', pingLabel: 'Direct Embed', pingUrl: 'https://vidfast.pro/movie/550' },
+        { id: 'server5', code: '05', name: 'Atlas', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-200', tagCls: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300', ring: 'border-emerald-400/60 shadow-lg shadow-emerald-500/15', desc: 'Multi-server player supporting movies & TV with custom subtitles.', pingLabel: 'Direct Embed', pingUrl: 'https://embedmaster.link/movie/550' },
+        { id: 'server6', code: '06', name: 'Lyra', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-purple-500/20 border-purple-400/30 text-purple-200', tagCls: 'bg-purple-500/20 border-purple-400/40 text-purple-300', ring: 'border-purple-400/60 shadow-lg shadow-purple-500/15', desc: 'Reliable mirror player supporting both movies and TV episodes.', pingLabel: 'Direct Embed', pingUrl: 'https://www.2embed.cc/embed/550' },
+        { id: 'server8', code: '07', name: 'Echo', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-rose-500/20 border-rose-400/30 text-rose-200', tagCls: 'bg-rose-500/20 border-rose-400/40 text-rose-300', ring: 'border-rose-400/60 shadow-lg shadow-rose-500/15', desc: 'Multi-language player supporting movies, series, and anime (TMDB & IMDb). Switch audio in player settings.', pingLabel: 'Multi-Lang', pingUrl: 'https://www.viduki.net/2/movie/550' },
+        { id: 'server9', code: '08', name: 'Zephyr', sandboxSafe: false, badge: 'Auto', badgeCls: 'bg-amber-500/20 border-amber-400/30 text-amber-200', tagCls: 'bg-amber-500/20 border-amber-400/40 text-amber-300', ring: 'border-amber-400/60 shadow-lg shadow-amber-500/15', desc: 'Fast auto-embed player supporting movies and TV episodes by TMDB or IMDb ID.', pingLabel: 'Direct Embed', pingUrl: 'https://autoembed.me/movie/tmdb/550' }
       ];
       const MAIN_SERVER_ORDER = MAIN_SERVERS.map(s => s.id);
       const MAIN_SERVER_LABELS = Object.fromEntries(MAIN_SERVERS.map(s => [s.id, s.name]));
@@ -2218,13 +2218,31 @@
       }
 
       // TMDB helpers (user's own key only)
+      function getTodayIso() {
+        return new Date().toISOString().slice(0, 10);
+      }
+      function isReleasedItem(item) {
+        if (!item) return false;
+        const today = getTodayIso();
+        const currentYear = parseInt(today.slice(0, 4), 10);
+        const fullDate = String(item.releaseDate || '').trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(fullDate)) {
+          return fullDate <= today;
+        }
+        const yr = parseInt(String(item.year || ''), 10);
+        if (!yr || Number.isNaN(yr)) return false;
+        return yr <= currentYear;
+      }
+
       function mapTmdbItem(r, forceType) {
         const isTv = forceType ? forceType === 'tv' : r.media_type === 'tv';
+        const releaseDate = String(r.release_date || r.first_air_date || '').trim();
         return {
           id: String(r.id),
           type: isTv ? 'tv' : 'movie',
           title: r.title || r.name || '',
-          year: String((r.release_date || r.first_air_date || '').slice(0, 4)),
+          releaseDate,
+          year: releaseDate.slice(0, 4),
           genre: isTv ? 'Series' : 'Movie',
           lang: r.original_language || 'en',
           rating: r.vote_average ? Number(r.vote_average) : 0,
@@ -2258,14 +2276,14 @@
               _proxyKeyReady = true;
               updateSettingsButtonVisibility();
               const d = await npRes.json();
-              state.latestItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'movie'));
+              state.latestItems = (d.results || []).map(r => mapTmdbItem(r, 'movie')).filter(isReleasedItem).slice(0, 12);
             } else if (npRes.status === 401 || npRes.status === 500) {
               _proxyKeyReady = false;
               updateSettingsButtonVisibility(true);
             }
-            if (trRes.ok) { const d = await trRes.json(); state.topRatedItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'movie')); }
-            if (tvRes.ok) { const d = await tvRes.json(); state.homeTvItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'tv')); }
-            if (anRes.ok) { const d = await anRes.json(); state.homeAnimeItems = (d.results || []).slice(0, 12).map(r => mapTmdbItem(r, 'tv')); }
+            if (trRes.ok) { const d = await trRes.json(); state.topRatedItems = (d.results || []).map(r => mapTmdbItem(r, 'movie')).filter(isReleasedItem).slice(0, 12); }
+            if (tvRes.ok) { const d = await tvRes.json(); state.homeTvItems = (d.results || []).map(r => mapTmdbItem(r, 'tv')).filter(isReleasedItem).slice(0, 12); }
+            if (anRes.ok) { const d = await anRes.json(); state.homeAnimeItems = (d.results || []).map(r => mapTmdbItem(r, 'tv')).filter(isReleasedItem).slice(0, 12); }
           } catch (e) {}
         }
         if (state.latestItems.length === 0) {
@@ -2459,8 +2477,10 @@
         }
         if (endpoint === 'movie') {
           params.set('with_release_type', '4|5|6');
-          params.set('primary_release_date.lte', new Date().toISOString().slice(0, 10));
+          params.set('primary_release_date.lte', getTodayIso());
           params.set('vote_count.gte', '10');
+        } else {
+          params.set('first_air_date.lte', getTodayIso());
         }
         try {
           const res = await tmdbFetch(`/discover/${endpoint}?${params.toString()}`);
@@ -2469,7 +2489,7 @@
           let added = 0;
           (data.results || []).forEach(r => {
             const item = mapTmdbItem(r, endpoint);
-            if (!item.title) return;
+            if (!item.title || !isReleasedItem(item)) return;
             const idKey = `${endpoint}_${item.id}`;
             const titleKey = `${endpoint}_t_${item.title.toLowerCase().trim()}`;
             if (state.seenKeys.has(idKey) || state.seenKeys.has(titleKey)) return;
@@ -2568,7 +2588,7 @@
               (d.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').forEach(r => {
                 const item = mapTmdbItem(r);
                 const k = `${item.type}_${item.id}`;
-                if (!item.title || seen.has(k)) return;
+                if (!item.title || !isReleasedItem(item) || seen.has(k)) return;
                 seen.add(k);
                 results.push(item);
               });
@@ -2595,7 +2615,9 @@
                 const k = `${isTv ? 'tv' : 'movie'}_${title.toLowerCase()}`;
                 if (seen.has(k)) return;
                 seen.add(k);
-                results.push({ id, type: isTv ? 'tv' : 'movie', title, year: String(r['#YEAR'] || ''), genre: isTv ? 'Series' : 'Movie', lang: 'en', rating: 0, seasons: 1, episodesPerSeason: 10, poster: r['#IMG_POSTER'] || '' });
+                const imdbItem = { id, type: isTv ? 'tv' : 'movie', title, year: String(r['#YEAR'] || ''), genre: isTv ? 'Series' : 'Movie', lang: 'en', rating: 0, seasons: 1, episodesPerSeason: 10, poster: r['#IMG_POSTER'] || '' };
+                if (!isReleasedItem(imdbItem)) return;
+                results.push(imdbItem);
               });
             }
           } catch (e) {}
@@ -2731,10 +2753,34 @@
         updateAutoFallbackButtons();
         showToast(state.autoFallback ? 'Auto-Fallback ON (all 8 servers)' : 'Auto-Fallback OFF (manual switching only)');
       }
+      function getActiveServerObj() {
+        return MAIN_SERVERS.find(s => s.id === state.mainServer) || MAIN_SERVERS[0];
+      }
+      function isShieldActiveForCurrentServer() {
+        if (state.popupShieldMode === 'on') return true;
+        if (state.popupShieldMode === 'off') return false;
+        const srv = getActiveServerObj();
+        return Boolean(srv && srv.sandboxSafe);
+      }
+      function _beforeUnloadGuard(e) {
+        const modal = document.getElementById('playerModal');
+        if (!modal || modal.classList.contains('hidden')) return;
+        e.preventDefault();
+        e.returnValue = '';
+      }
+      function syncTabRedirectGuard(shieldOn) {
+        const modal = document.getElementById('playerModal');
+        const isOpen = Boolean(modal && !modal.classList.contains('hidden'));
+        window.removeEventListener('beforeunload', _beforeUnloadGuard);
+        if (isOpen && !shieldOn) {
+          window.addEventListener('beforeunload', _beforeUnloadGuard);
+        }
+      }
       function applyPopupShield() {
         const frame = document.getElementById('playerIframe');
         const btn = document.getElementById('playerPopupShieldBtn');
-        const on = Boolean(state.popupShield);
+        const on = isShieldActiveForCurrentServer();
+        const mode = state.popupShieldMode;
         if (frame) {
           if (on) {
             frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation allow-forms');
@@ -2742,17 +2788,27 @@
             frame.removeAttribute('sandbox');
           }
         }
+        syncTabRedirectGuard(on);
         if (btn) {
+          const label = mode === 'auto'
+            ? `Shield: Auto (${on ? 'ON' : 'OFF'})`
+            : `Shield: ${on ? 'ON' : 'OFF'}`;
           btn.className = `px-2.5 py-1 rounded-full text-[10px] font-bold border transition flex items-center gap-1 ${on ? 'bg-sky-500/20 border-sky-400/40 text-sky-300' : 'bg-zinc-900 border-zinc-700 text-zinc-400 hover:text-white'}`;
-          btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${on ? 'bg-sky-400' : 'bg-zinc-500'}"></span><span>Shield: ${on ? 'ON' : 'OFF'}</span>`;
+          btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${on ? 'bg-sky-400' : 'bg-zinc-500'}"></span><span>${label}</span>`;
         }
       }
       function togglePopupShield() {
-        state.popupShield = !state.popupShield;
-        saveJson('jb_popup_shield_v2', state.popupShield);
+        const nextMap = { auto: 'on', on: 'off', off: 'auto' };
+        state.popupShieldMode = nextMap[state.popupShieldMode] || 'auto';
+        saveJson('jb_popup_shield_mode', state.popupShieldMode);
         applyPopupShield();
         if (state.currentItem) updatePlayerEmbed(true);
-        showToast(state.popupShield ? 'Redirect Shield ON (blocks popups & redirects)' : 'Redirect Shield OFF (some servers require this)');
+        const msg = state.popupShieldMode === 'auto'
+          ? 'Smart Shield: Auto (ON for sandbox-safe servers)'
+          : state.popupShieldMode === 'on'
+            ? 'Redirect Shield: Forced ON for all servers'
+            : 'Redirect Shield: OFF (Tab-hijack guard still active)';
+        showToast(msg);
       }
       document.getElementById('serversAutoFallbackBtn')?.addEventListener('click', toggleAutoFallback);
       document.getElementById('playerAutoFallbackBtn')?.addEventListener('click', toggleAutoFallback);
@@ -2773,7 +2829,7 @@
             <div class="flex items-start justify-between gap-3">
               <div class="space-y-1 min-w-0">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider ${s.tagCls}">Server ${s.code}</span>
-                <h3 class="font-display text-xl font-bold text-white pt-1 flex items-center gap-2">${escapeHtml(s.name)} <span class="text-[10px] px-1.5 py-0.5 rounded border font-bold ${s.badgeCls}">${escapeHtml(s.badge)}</span></h3>
+                <h3 class="font-display text-xl font-bold text-white pt-1 flex items-center flex-wrap gap-2">${escapeHtml(s.name)} <span class="text-[10px] px-1.5 py-0.5 rounded border font-bold ${s.badgeCls}">${escapeHtml(s.badge)}</span> ${s.sandboxSafe ? '<span class="text-[10px] px-1.5 py-0.5 rounded border border-sky-400/40 bg-sky-500/15 text-sky-300 font-semibold">Shield Safe</span>' : ''}</h3>
                 <p class="text-xs text-zinc-400">${escapeHtml(s.desc)}</p>
               </div>
               <span class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ${active ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300' : 'bg-zinc-800/80 border-zinc-700/70 text-zinc-300'}">
@@ -2959,6 +3015,7 @@
         recordHistory(item, state.currentSeason, state.currentEpisode);
         document.getElementById('playerModal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        syncTabRedirectGuard(isShieldActiveForCurrentServer());
         if (window.lucide) lucide.createIcons();
       }
 
@@ -3087,6 +3144,7 @@
           }
         }
 
+        applyPopupShield();
         const url = buildEmbedUrl(item, state.currentSeason, state.currentEpisode);
         iframe.src = url;
         document.getElementById('playerOpenNewTab').href = url;
@@ -3128,6 +3186,7 @@
 
       function closePlayer() {
         cancelAutoFallback();
+        window.removeEventListener('beforeunload', _beforeUnloadGuard);
         document.getElementById('playerModal').classList.add('hidden');
         document.getElementById('playerIframe').src = 'about:blank';
         document.body.style.overflow = '';
