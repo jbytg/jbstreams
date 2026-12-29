@@ -1077,6 +1077,291 @@
     @media (prefers-reduced-motion: reduce) {
       .skeleton-card, #spotlightWatchBtn { animation: none !important; }
     }
+
+    /* ============================================================
+       APPLE DUAL-PLATFORM LIQUID GLASS SYSTEM
+       Desktop (>=768px): macOS Tahoe/Sequoia Window & Toolbar UI
+       Mobile  (<768px):  iOS 26 Liquid Glass Sheets & Dynamic HUD
+       ============================================================ */
+    :root {
+      --spring-ios: cubic-bezier(0.32, 0.72, 0, 1);
+      --spring-mac: cubic-bezier(0.16, 1, 0.3, 1);
+      --spring-bounce: cubic-bezier(0.22, 1.32, 0.36, 1);
+      --glass-rim: rgba(255, 255, 255, 0.24);
+      --glass-rim-bright: rgba(255, 255, 255, 0.42);
+      --glass-shadow-mac: 0 24px 64px -18px rgba(0, 0, 0, 0.78), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+      --glass-shadow-ios: 0 18px 46px -12px rgba(0, 0, 0, 0.80), 0 0 0 0.5px rgba(255, 255, 255, 0.20);
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Space Grotesk', 'Inter', system-ui, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Universal tactile Apple press response */
+    button:active:not(:disabled),
+    a:active {
+      transform: scale(0.965);
+      transition: transform 0.12s var(--spring-ios);
+    }
+
+    /* Smooth sliding macOS segmented pill indicator */
+    header nav {
+      position: relative;
+    }
+    #macNavIndicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 64px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(56, 189, 248, 0.18) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.58),
+        0 4px 16px -4px rgba(56, 189, 248, 0.42);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition:
+        transform 0.42s var(--spring-bounce),
+        width 0.34s var(--spring-mac),
+        opacity 0.22s ease;
+      will-change: transform, width;
+    }
+    header nav .nav-tab {
+      position: relative;
+      z-index: 1;
+      background: transparent !important;
+      border-color: transparent !important;
+      transition: color 0.22s ease !important;
+    }
+    header nav .nav-tab.mac-active {
+      color: #ffffff !important;
+    }
+
+    /* iOS Sheet Grabber Handle */
+    .ios-sheet-grabber {
+      width: 38px;
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.34);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- DESKTOP: macOS LIQUID GLASS ---------- */
+    @media (min-width: 768px) {
+      header.glass {
+        background: linear-gradient(180deg, rgba(22, 28, 44, 0.62) 0%, rgba(10, 14, 24, 0.56) 100%) !important;
+        backdrop-filter: blur(28px) saturate(195%) brightness(1.06) !important;
+        -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.06) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 30px -14px rgba(0, 0, 0, 0.65) !important;
+      }
+      #openSearchTriggerBtn {
+        border-radius: 9999px !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.04) 100%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.18) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+        backdrop-filter: blur(18px) saturate(180%);
+        -webkit-backdrop-filter: blur(18px) saturate(180%);
+        transition: all 0.24s var(--spring-mac) !important;
+      }
+      #openSearchTriggerBtn:hover {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(56, 189, 248, 0.12) 100%) !important;
+        border-color: rgba(255, 255, 255, 0.34) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 22px -8px rgba(56, 189, 248, 0.35) !important;
+      }
+
+      /* macOS Spotlight Floating Palette */
+      #searchOverlay {
+        background: rgba(3, 5, 10, 0.56) !important;
+        backdrop-filter: blur(18px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+      }
+      #searchOverlayInner {
+        margin-top: 8vh !important;
+        max-width: 660px !important;
+        padding: 16px !important;
+        border-radius: 26px !important;
+        background: linear-gradient(165deg, rgba(32, 38, 56, 0.78) 0%, rgba(12, 16, 28, 0.84) 100%) !important;
+        backdrop-filter: blur(36px) saturate(195%) !important;
+        -webkit-backdrop-filter: blur(36px) saturate(195%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        box-shadow: var(--glass-shadow-mac), inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+        animation: macSpotlightIn 0.26s var(--spring-mac) both;
+      }
+      @keyframes macSpotlightIn {
+        from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+
+      /* macOS Windowed Player Modal */
+      @keyframes macWindowIn {
+        from { opacity: 0; transform: scale(0.93) translateY(14px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      #playerModal:not(.hidden) > div > div,
+      #settingsModal:not(.hidden) > div {
+        animation: macWindowIn 0.30s var(--spring-mac) both !important;
+        box-shadow: var(--glass-shadow-mac), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+      }
+      /* macOS Desktop HUD Toast (Top Right Pill) */
+      #toast {
+        top: 76px !important;
+        bottom: auto !important;
+        right: 20px !important;
+        left: auto !important;
+        border-radius: 16px !important;
+        background: linear-gradient(180deg, rgba(32, 40, 62, 0.86) 0%, rgba(14, 18, 30, 0.90) 100%) !important;
+        backdrop-filter: blur(28px) saturate(195%) !important;
+        -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        box-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+        animation: macToastIn 0.28s var(--spring-bounce) both !important;
+      }
+      @keyframes macToastIn {
+        from { opacity: 0; transform: translateY(-10px) scale(0.94); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      /* macOS crisp card refraction */
+      .poster-card {
+        border-radius: 18px !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 26px -14px rgba(0, 0, 0, 0.72);
+        transition: transform 0.32s var(--spring-bounce), box-shadow 0.3s ease, border-color 0.28s ease !important;
+      }
+      .poster-card:hover {
+        transform: translateY(-7px) scale(1.032) !important;
+        border-color: rgba(125, 211, 252, 0.65) !important;
+        box-shadow: 0 26px 52px -16px rgba(37, 99, 235, 0.48), 0 0 0 1px rgba(125, 211, 252, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+      }
+    }
+
+    /* ---------- MOBILE: iOS 26 LIQUID GLASS ---------- */
+    @media (max-width: 767px) {
+      header.glass {
+        background: linear-gradient(180deg, rgba(16, 22, 38, 0.72) 0%, rgba(10, 14, 26, 0.64) 100%) !important;
+        backdrop-filter: blur(22px) saturate(195%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+        border-bottom: 0.5px solid rgba(255, 255, 255, 0.18) !important;
+      }
+
+      /* Native iOS Bottom Sheet Presentation for Player Modal */
+      #playerModal {
+        background: rgba(2, 4, 8, 0.76) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+      }
+      #playerModal > div {
+        min-height: 100dvh !important;
+        align-items: flex-end !important;
+        padding: 12px 0 0 0 !important;
+      }
+      #playerModal > div > div {
+        margin: 0 !important;
+        max-height: 94dvh !important;
+        overflow-y: auto !important;
+        border-radius: 30px 30px 0 0 !important;
+        border-bottom: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+        padding-bottom: max(20px, env(safe-area-inset-bottom)) !important;
+        background: linear-gradient(180deg, rgba(24, 30, 48, 0.90) 0%, rgba(8, 10, 18, 0.96) 100%) !important;
+        box-shadow: 0 -20px 60px -10px rgba(0, 0, 0, 0.85), inset 0 1.5px 0 rgba(255, 255, 255, 0.34) !important;
+        animation: iosModalSheetIn 0.36s var(--spring-ios) both !important;
+      }
+      @keyframes iosModalSheetIn {
+        from { opacity: 0.6; transform: translate3d(0, 100%, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+
+      /* iOS Sheet for Settings Modal */
+      #settingsModal {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      #settingsModal > div {
+        max-width: 100% !important;
+        border-radius: 30px 30px 0 0 !important;
+        border-bottom: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+        animation: iosModalSheetIn 0.34s var(--spring-ios) both !important;
+      }
+
+      /* iOS Search Sheet */
+      #searchOverlayInner {
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+        animation: iosSearchDrop 0.26s var(--spring-ios) both;
+      }
+      @keyframes iosSearchDrop {
+        from { opacity: 0; transform: translate3d(0, -18px, 0); }
+        to { opacity: 1; transform: translate3d(0, 0, 0); }
+      }
+      #searchInput {
+        border-radius: 9999px !important;
+        background: rgba(28, 34, 52, 0.82) !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+      }
+
+      /* Dynamic Island–style floating pill Toast on mobile */
+      #toast {
+        top: max(12px, env(safe-area-inset-top)) !important;
+        bottom: auto !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        width: auto !important;
+        max-width: calc(100vw - 28px) !important;
+        border-radius: 9999px !important;
+        padding: 10px 18px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        background: rgba(8, 10, 16, 0.94) !important;
+        backdrop-filter: blur(24px) saturate(190%) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
+        box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+        animation: iosIslandIn 0.34s var(--spring-bounce) both !important;
+      }
+      @keyframes iosIslandIn {
+        from { opacity: 0; transform: translate(-50%, -24px) scale(0.76); }
+        to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      }
+
+      /* Crisp iOS rounded glass cards */
+      .poster-card {
+        border-radius: 18px !important;
+        border: 0.5px solid rgba(255, 255, 255, 0.18) !important;
+      }
+      .ios-dock {
+        border: 1px solid rgba(255, 255, 255, 0.30) !important;
+        box-shadow: var(--glass-shadow-ios), inset 0 1.5px 0 rgba(255, 255, 255, 0.52) !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #macNavIndicator,
+      #toast,
+      #playerModal > div > div,
+      #settingsModal > div,
+      #searchOverlayInner {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-crimson selection:text-white">
@@ -1186,7 +1471,8 @@
       </button>
 
       <!-- Nav Links -->
-      <nav class="hidden md:flex items-center gap-0.5 lg:gap-1 px-1.5 py-1 rounded-full apple-glass-pill shrink-0" aria-label="Primary">
+      <nav id="macNavBar" class="hidden md:flex items-center gap-0.5 lg:gap-1 px-1.5 py-1 rounded-full apple-glass-pill shrink-0" aria-label="Primary">
+        <div id="macNavIndicator" aria-hidden="true"></div>
         <button type="button" data-tab="browse" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">Home</button>
         <button type="button" data-tab="discover" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">All Movies</button>
         <button type="button" data-tab="servers" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">Servers</button>
@@ -1681,6 +1967,7 @@
   <div id="playerModal" class="fixed inset-0 z-[110] hidden bg-black/92 backdrop-blur-md overflow-y-auto">
     <div class="min-h-screen flex items-start justify-center p-3 sm:p-6">
       <div class="w-full max-w-5xl rounded-[28px] apple-glass-dark overflow-hidden fade-in my-4">
+        <div class="ios-sheet-grabber md:hidden" aria-hidden="true"></div>
         <div class="hidden sm:flex items-center justify-between px-4 py-2 border-b border-white/10 bg-white/[0.04]">
           <div class="flex items-center gap-2">
             <button type="button" onclick="document.getElementById('closePlayerBtn')?.click()" class="w-3 h-3 rounded-full bg-[#ff5f57] hover:brightness-110 transition" title="Close"></button>
@@ -1787,6 +2074,7 @@
   <!-- CONNECT TMDB MODAL (always accessible, supports v3 Key & v4 Bearer Token) -->
   <div id="settingsModal" class="fixed inset-0 z-[115] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-3xl apple-glass-dark border border-zinc-700/80 shadow-2xl p-6 space-y-4 fade-in">
+      <div class="ios-sheet-grabber md:hidden -mt-3 mb-2" aria-hidden="true"></div>
       <div class="flex items-start justify-between gap-2">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2">
@@ -2916,6 +3204,7 @@
           b.classList.toggle('dock-active', b.getAttribute('data-dock-tab') === tabId);
         });
         if (typeof window._syncDockGlassThumb === 'function') requestAnimationFrame(window._syncDockGlassThumb);
+        if (typeof window._syncMacNavIndicator === 'function') requestAnimationFrame(window._syncMacNavIndicator);
         const so = document.getElementById('searchOverlay');
         if (so) so.classList.add('hidden');
         document.body.style.overflow = '';
@@ -3864,6 +4153,36 @@
             if (!testedOnce) setTimeout(runSpeedChecks, 350);
           });
         });
+      })();
+
+
+      // Sliding macOS Liquid Glass Segmented Pill Indicator
+      (function initMacNavIndicator() {
+        const nav = document.getElementById('macNavBar');
+        const indicator = document.getElementById('macNavIndicator');
+        if (!nav || !indicator) return;
+        const tabs = Array.from(nav.querySelectorAll('.nav-tab'));
+
+        function moveToActive() {
+          if (window.innerWidth < 768) { indicator.style.opacity = '0'; return; }
+          const active = tabs.find(b => b.dataset.tab === state.activeTab);
+          if (!active) { indicator.style.opacity = '0'; return; }
+          tabs.forEach(b => b.classList.toggle('mac-active', b === active));
+          const navRect = nav.getBoundingClientRect();
+          const btnRect = active.getBoundingClientRect();
+          const x = btnRect.left - navRect.left;
+          indicator.style.width = `${btnRect.width}px`;
+          indicator.style.transform = `translate3d(${x}px, 0, 0)`;
+          indicator.style.opacity = '1';
+        }
+
+        window._syncMacNavIndicator = moveToActive;
+        tabs.forEach(btn => btn.addEventListener('click', () => requestAnimationFrame(moveToActive)));
+        window.addEventListener('resize', () => requestAnimationFrame(moveToActive), { passive: true });
+        document.querySelectorAll('[data-tab-jump], [data-jump-discover], #brandBtn, #searchBackHomeBtn').forEach(el => {
+          el.addEventListener('click', () => setTimeout(moveToActive, 30));
+        });
+        setTimeout(moveToActive, 120);
       })();
 
       // Init
