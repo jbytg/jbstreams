@@ -945,7 +945,7 @@
     .ios-dock-track {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       width: 100%;
       align-items: center;
     }
@@ -954,7 +954,7 @@
       top: 0 !important;
       bottom: 0 !important;
       left: 0 !important;
-      width: 20% !important;
+      width: calc(100% / 7) !important;
       border-radius: 9999px !important;
       border: 1.5px dashed rgba(255, 255, 255, 0.36) !important;
       background: rgba(255, 255, 255, 0.06) !important;
@@ -969,7 +969,7 @@
       top: 0 !important;
       bottom: 0 !important;
       left: 0 !important;
-      width: 20% !important;
+      width: calc(100% / 7) !important;
       border-radius: 9999px !important;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.12) 55%, rgba(56, 189, 248, 0.22) 100%) !important;
       border: 1px solid rgba(255, 255, 255, 0.48) !important;
@@ -1007,6 +1007,8 @@
       box-shadow: none !important;
       transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1), color 0.18s ease !important;
     }
+    .ios-dock-btn span { font-size: 9px !important; line-height: 1.1; white-space: nowrap; }
+    .ios-dock-btn { padding-left: 2px !important; padding-right: 2px !important; }
     .ios-dock-btn.is-magnified {
       transform: translateY(-6px) scale(1.20) !important;
       color: #ffffff !important;
@@ -1562,6 +1564,8 @@
         <div id="macNavIndicator" aria-hidden="true"></div>
         <button type="button" data-tab="browse" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">Home</button>
         <button type="button" data-tab="discover" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">All Movies</button>
+        <button type="button" data-tab="shows" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">Shows</button>
+        <button type="button" data-tab="anime" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">Anime</button>
         <button type="button" data-tab="servers" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition">Servers</button>
         <button type="button" data-tab="watchlist" class="nav-tab whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-medium transition flex items-center gap-1.5">
           <span>My Library</span>
@@ -1618,6 +1622,8 @@
       <div class="grid grid-cols-2 gap-2">
         <button type="button" data-tab="browse" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">Home</button>
         <button type="button" data-tab="discover" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">All Movies</button>
+        <button type="button" data-tab="shows" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">Shows</button>
+        <button type="button" data-tab="anime" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">Anime</button>
         <button type="button" data-tab="servers" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">Servers</button>
         <button type="button" data-tab="watchlist" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">My Library</button>
       </div>
@@ -1847,7 +1853,7 @@
             <h1 id="discoverTitle" class="text-2xl sm:text-3xl font-black text-white tracking-tight">All Movies &amp; Series</h1>
             <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">Filter by language, type, genre, or sort order</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div id="discoverFilterControls" class="flex flex-wrap items-center gap-2">
             <select id="languageFilter" class="h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-crimson">
               <option value="all">All Languages</option>
               <option value="malayalam">Malayalam</option>
@@ -1873,6 +1879,14 @@
         <div id="genreFilters" class="flex flex-wrap gap-2"></div>
       </div>
 
+      <!-- Curated Top & Latest Shelves (Movies / Shows / Anime) -->
+      <div id="discoverShelvesWrap" class="hidden space-y-8"></div>
+
+      <div class="flex items-center justify-between pt-2">
+        <h2 id="discoverAllHeading" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+          <span class="w-1.5 h-5 rounded-full bg-sky-400"></span> Browse All
+        </h2>
+      </div>
       <div id="browseGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-4"></div>
 
       <div class="flex flex-col items-center gap-2 pt-4">
@@ -1897,6 +1911,16 @@
           <p id="searchPageCount" class="text-xs text-zinc-400 mt-1">Loading results...</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <select id="searchLangFilter" class="h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-cyanGlow">
+            <option value="all">All Languages</option>
+            <option value="ml">Malayalam</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="en">English</option>
+            <option value="ko">Korean</option>
+            <option value="ja">Japanese</option>
+          </select>
           <select id="searchTypeFilter" class="h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-700 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-cyanGlow">
             <option value="all">All Types</option>
             <option value="movie">Movies Only</option>
@@ -2003,7 +2027,7 @@
     <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 pb-[calc(6.75rem+env(safe-area-inset-bottom,0px))] md:py-6 space-y-4">
       <div class="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 px-4 py-3 text-[11px] sm:text-xs text-zinc-400 leading-relaxed">
         <strong class="text-zinc-200 uppercase tracking-wider text-[10px] sm:text-[11px] mr-1.5">Disclaimer &amp; DMCA Notice:</strong>
-        JB STREAMS does <strong class="text-zinc-200">not</strong> host, upload, store, or distribute any video files, movies, TV shows, or copyrighted content on its own servers. All media links and embedded players displayed on this interface are sourced directly from external, independent third-party websites over which we have no control or ownership. We do not endorse or verify the legality of any third-party content. If you are a copyright owner and wish to have any content removed, please contact the respective third-party hosting provider directly.
+        JB STREAMS does <strong class="text-zinc-200">not</strong> host, upload, or store any video files, movies, TV shows, or copyrighted content on its own servers, and does <strong class="text-zinc-200">not</strong> promote or encourage viewing copyrighted material. All media links and embedded players displayed on this interface are sourced directly from external, independent third-party websites over which we have no control or ownership. We do not endorse or verify the legality of any third-party content. If you are a copyright owner and wish to have any content removed, please contact the respective third-party hosting provider directly.
       </div>
       <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
@@ -2033,15 +2057,23 @@
         <i data-lucide="film" class="w-4 h-4"></i>
         <span>Movies</span>
       </button>
-      <button id="searchDockBtn" type="button" data-dock-idx="2" class="ios-dock-btn text-sky-200" aria-label="Open search">
+      <button type="button" data-dock-tab="shows" data-dock-idx="2" class="ios-dock-btn">
+        <i data-lucide="tv" class="w-4 h-4"></i>
+        <span>Shows</span>
+      </button>
+      <button type="button" data-dock-tab="anime" data-dock-idx="3" class="ios-dock-btn">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span>Anime</span>
+      </button>
+      <button id="searchDockBtn" type="button" data-dock-idx="4" class="ios-dock-btn text-sky-200" aria-label="Open search">
         <i data-lucide="search" class="w-4 h-4"></i>
         <span>Search</span>
       </button>
-      <button type="button" data-dock-tab="servers" data-dock-idx="3" class="ios-dock-btn">
+      <button type="button" data-dock-tab="servers" data-dock-idx="5" class="ios-dock-btn">
         <i data-lucide="server" class="w-4 h-4"></i>
         <span>Servers</span>
       </button>
-      <button type="button" data-dock-tab="watchlist" data-dock-idx="4" class="ios-dock-btn">
+      <button type="button" data-dock-tab="watchlist" data-dock-idx="6" class="ios-dock-btn">
         <i data-lucide="bookmark" class="w-4 h-4"></i>
         <span>Library</span>
       </button>
@@ -2108,6 +2140,17 @@
             mozallowfullscreen
             referrerpolicy="no-referrer-when-downgrade"
           ></iframe>
+          <div id="notReleasedOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 p-6 text-center bg-zinc-950/95 backdrop-blur-md">
+            <div id="notReleasedIconWrap" class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300 shadow-lg shadow-amber-500/10">
+              <i data-lucide="calendar-clock" class="w-7 h-7"></i>
+            </div>
+            <h3 id="notReleasedTitle" class="text-xl sm:text-2xl font-black text-white tracking-tight">Coming Soon</h3>
+            <p id="notReleasedSubtitle" class="text-xs sm:text-sm text-zinc-400 max-w-md">This title has not been released yet. Check back after the official release date.</p>
+            <a id="notReleasedTrailerBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="mt-1 px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/45 text-amber-200 text-xs font-bold flex items-center gap-2 transition">
+              <i data-lucide="play-circle" class="w-4 h-4"></i>
+              <span>Watch Trailer</span>
+            </a>
+          </div>
         </div>
 
         <div class="px-5 py-2.5 bg-zinc-950/90 border-b border-zinc-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
@@ -2538,7 +2581,10 @@
         card.style.animationDelay = `${Math.min(delayIdx * 35, 350)}ms`;
         const hasPoster = Boolean(item.poster);
         const typeLabel = item.type === 'tv' ? 'SERIES' : 'MOVIE';
-        const ratingBadge = item.rating ? `<span class="px-1.5 py-0.5 rounded-md bg-black/70 backdrop-blur text-[10px] font-bold text-amber-300">★ ${Number(item.rating).toFixed(1)}</span>` : '';
+        const isUpcoming = !isReleasedItem(item);
+        const ratingBadge = isUpcoming
+          ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-500/85 backdrop-blur border border-amber-300/40 text-[9px] font-extrabold uppercase tracking-wider text-zinc-950">Coming Soon</span>`
+          : (item.rating ? `<span class="px-1.5 py-0.5 rounded-md bg-black/70 backdrop-blur text-[10px] font-bold text-amber-300">★ ${Number(item.rating).toFixed(1)}</span>` : '');
 
         card.innerHTML = `
           <div class="relative aspect-[2/3] w-full overflow-hidden bg-zinc-900">
@@ -2633,14 +2679,14 @@
               _proxyKeyReady = true;
               updateSettingsButtonVisibility();
               const d = await npRes.json();
-              state.latestItems = (d.results || []).map(r => mapTmdbItem(r, 'movie')).filter(isReleasedItem).slice(0, 12);
+              state.latestItems = (d.results || []).map(r => mapTmdbItem(r, 'movie')).slice(0, 12);
             } else if (npRes.status === 401 || npRes.status === 500) {
               _proxyKeyReady = false;
               updateSettingsButtonVisibility(true);
             }
-            if (trRes.ok) { const d = await trRes.json(); state.topRatedItems = (d.results || []).map(r => mapTmdbItem(r, 'movie')).filter(isReleasedItem).slice(0, 12); }
-            if (tvRes.ok) { const d = await tvRes.json(); state.homeTvItems = (d.results || []).map(r => mapTmdbItem(r, 'tv')).filter(isReleasedItem).slice(0, 12); }
-            if (anRes.ok) { const d = await anRes.json(); state.homeAnimeItems = (d.results || []).map(r => mapTmdbItem(r, 'tv')).filter(isReleasedItem).slice(0, 12); }
+            if (trRes.ok) { const d = await trRes.json(); state.topRatedItems = (d.results || []).map(r => mapTmdbItem(r, 'movie')).slice(0, 12); }
+            if (tvRes.ok) { const d = await tvRes.json(); state.homeTvItems = (d.results || []).map(r => mapTmdbItem(r, 'tv')).slice(0, 12); }
+            if (anRes.ok) { const d = await anRes.json(); state.homeAnimeItems = (d.results || []).map(r => mapTmdbItem(r, 'tv')).slice(0, 12); }
           } catch (e) {}
         }
         if (state.latestItems.length === 0) {
@@ -2834,10 +2880,8 @@
         }
         if (endpoint === 'movie') {
           params.set('with_release_type', '4|5|6');
-          params.set('primary_release_date.lte', getTodayIso());
           params.set('vote_count.gte', '10');
         } else {
-          params.set('first_air_date.lte', getTodayIso());
         }
         try {
           const res = await tmdbFetch(`/discover/${endpoint}?${params.toString()}`);
@@ -2846,7 +2890,7 @@
           let added = 0;
           (data.results || []).forEach(r => {
             const item = mapTmdbItem(r, endpoint);
-            if (!item.title || !isReleasedItem(item)) return;
+            if (!item.title) return;
             const idKey = `${endpoint}_${item.id}`;
             const titleKey = `${endpoint}_t_${item.title.toLowerCase().trim()}`;
             if (state.seenKeys.has(idKey) || state.seenKeys.has(titleKey)) return;
@@ -2932,34 +2976,156 @@
       let searchDebounce = null;
       let searchToken = 0;
 
+      // Elastic-style fuzzy relevance scorer (typo-tolerant, token-based, prefix-boosted)
+      function _levenshtein(a, b) {
+        if (a === b) return 0;
+        const al = a.length, bl = b.length;
+        if (!al) return bl;
+        if (!bl) return al;
+        const row = Array.from({ length: bl + 1 }, (_, i) => i);
+        for (let i = 1; i <= al; i++) {
+          let prev = i - 1;
+          row[0] = i;
+          for (let j = 1; j <= bl; j++) {
+            const cur = row[j];
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + cost);
+            prev = cur;
+          }
+        }
+        return row[bl];
+      }
+
+      // Lightweight In-Browser Vector Similarity Engine (sparse word + char-trigram embeddings + cosine similarity)
+      const _vecCache = new Map();
+      const _vecStop = new Set(['the','and','for','with','from','that','this','into','over','about','their','his','her','its','are','was','were','who','what','when','where','movie','series','show','film','watch']);
+      function _textToVector(text) {
+        const clean = String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+        const vec = new Map();
+        if (!clean) return vec;
+        const words = clean.split(' ').filter(w => w.length >= 2 && !_vecStop.has(w));
+        words.forEach(w => {
+          vec.set(`w:${w}`, (vec.get(`w:${w}`) || 0) + 1.8);
+          if (w.length >= 4) {
+            for (let i = 0; i <= w.length - 3; i++) {
+              const g = `g:${w.slice(i, i + 3)}`;
+              vec.set(g, (vec.get(g) || 0) + 0.35);
+            }
+          }
+        });
+        let norm = 0;
+        vec.forEach(v => { norm += v * v; });
+        norm = Math.sqrt(norm) || 1;
+        vec.forEach((v, k) => vec.set(k, v / norm));
+        return vec;
+      }
+
+      function _itemVector(item) {
+        const key = `${item.type}_${item.id || item.title}`;
+        if (_vecCache.has(key)) return _vecCache.get(key);
+        const doc = [item.title, item.genre, item.lang, item.type === 'tv' ? 'series tv' : 'movie', item.year, item.overview].filter(Boolean).join(' ');
+        const v = _textToVector(doc);
+        if (_vecCache.size > 2500) _vecCache.clear();
+        _vecCache.set(key, v);
+        return v;
+      }
+
+      function _cosineSim(vA, vB) {
+        if (!vA || !vB || vA.size === 0 || vB.size === 0) return 0;
+        const [small, large] = vA.size <= vB.size ? [vA, vB] : [vB, vA];
+        let dot = 0;
+        small.forEach((val, k) => {
+          const other = large.get(k);
+          if (other) dot += val * other;
+        });
+        return dot;
+      }
+
+      function vectorSearchLocal(query, pool, limit = 18) {
+        const qVec = _textToVector(query);
+        if (!qVec.size) return [];
+        const scored = [];
+        pool.forEach(item => {
+          const sim = _cosineSim(qVec, _itemVector(item));
+          if (sim >= 0.08) scored.push({ item, sim });
+        });
+        scored.sort((a, b) => b.sim - a.sim);
+        return scored.slice(0, limit).map(x => x.item);
+      }
+
+      function fuzzyScoreItem(item, query) {
+        const q = String(query || '').toLowerCase().trim();
+        const t = String(item.title || '').toLowerCase().trim();
+        if (!q || !t) return 0;
+        if (t === q) return 1000;
+        if (t.startsWith(q)) return 820;
+        if (t.includes(q)) return 640;
+        const qTokens = q.split(/\s+/).filter(Boolean);
+        const tTokens = t.split(/[\s:\-_,.'!?]+/).filter(Boolean);
+        let score = 0;
+        qTokens.forEach(qt => {
+          if (tTokens.some(tt => tt === qt)) { score += 160; return; }
+          if (tTokens.some(tt => tt.startsWith(qt))) { score += 115; return; }
+          if (t.includes(qt)) { score += 80; return; }
+          let bestDist = Infinity;
+          tTokens.forEach(tt => {
+            const d = _levenshtein(qt, tt);
+            if (d < bestDist) bestDist = d;
+          });
+          const maxEdits = qt.length <= 3 ? 1 : (qt.length <= 6 ? 2 : 3);
+          if (bestDist <= maxEdits) score += Math.max(25, 95 - bestDist * 28);
+        });
+        // Hybrid Vector Similarity boost (cosine similarity across title, genre, overview & language)
+        const simBoost = _cosineSim(_textToVector(q), _itemVector(item)) * 220;
+        score += simBoost;
+        // Small boost for popularity/rating on ties
+        score += Math.min(18, (item.rating || 0) * 1.8);
+        return score;
+      }
+
       async function fetchSearchHits(q) {
+        const cleanQ = String(q || '').trim();
         const results = [];
         const seen = new Set();
-        if (hasTmdbAccess()) {
+        const addItem = (item) => {
+          const k = `${item.type}_${item.id || item.title.toLowerCase()}`;
+          if (!item.title || seen.has(k)) return;
+          seen.add(k);
+          results.push(item);
+        };
+        if (hasTmdbAccess() && cleanQ) {
           try {
             const pages = await Promise.all([1, 2, 3].map(p =>
-              tmdbFetch(`/search/multi?query=${encodeURIComponent(q)}&page=${p}`)
+              tmdbFetch(`/search/multi?query=${encodeURIComponent(cleanQ)}&page=${p}`)
                 .then(r => r.ok ? r.json() : { results: [] })
             ));
             pages.forEach(d => {
-              (d.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').forEach(r => {
-                const item = mapTmdbItem(r);
-                const k = `${item.type}_${item.id}`;
-                if (!item.title || !isReleasedItem(item) || seen.has(k)) return;
-                seen.add(k);
-                results.push(item);
-              });
+              (d.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').forEach(r => addItem(mapTmdbItem(r)));
             });
+            // Fuzzy fallback: if full query returned few hits, retry individual keywords/prefixes (typo tolerant)
+            if (results.length < 3) {
+              const tokens = cleanQ.split(/\s+/).filter(w => w.length >= 3);
+              const altQueries = [];
+              if (tokens.length > 1) tokens.forEach(tk => altQueries.push(tk));
+              else if (cleanQ.length >= 5) altQueries.push(cleanQ.slice(0, Math.ceil(cleanQ.length * 0.65)));
+              const altRes = await Promise.all(altQueries.slice(0, 2).map(aq =>
+                tmdbFetch(`/search/multi?query=${encodeURIComponent(aq)}&page=1`)
+                  .then(r => r.ok ? r.json() : { results: [] })
+                  .catch(() => ({ results: [] }))
+              ));
+              altRes.forEach(d => {
+                (d.results || []).filter(r => r.media_type === 'movie' || r.media_type === 'tv').forEach(r => addItem(mapTmdbItem(r)));
+              });
+            }
           } catch (e) {}
         }
+        // Always blend fuzzy-matched local catalog / loaded items so typos still resolve instantly
+        const localPool = [...(state.catalog || []), ...(state.latestItems || []), ...(state.topRatedItems || []), ...(state.homeTvItems || []), ...(state.homeAnimeItems || []), ...STARTER_CATALOG];
+        localPool.forEach(m => {
+          if (fuzzyScoreItem(m, cleanQ) >= 65) addItem(m);
+        });
+        vectorSearchLocal(cleanQ, localPool, 14).forEach(m => addItem(m));
         if (results.length === 0) {
-          const lower = q.toLowerCase();
-          STARTER_CATALOG.filter(m => m.title.toLowerCase().includes(lower)).forEach(m => {
-            const k = `${m.type}_${m.title.toLowerCase()}`;
-            if (seen.has(k)) return;
-            seen.add(k);
-            results.push(m);
-          });
           try {
             const res = await fetch(`https://imdb.iamidiotareyoutoo.com/search?q=${encodeURIComponent(q)}`);
             if (res.ok) {
@@ -2973,12 +3139,12 @@
                 if (seen.has(k)) return;
                 seen.add(k);
                 const imdbItem = { id, type: isTv ? 'tv' : 'movie', title, year: String(r['#YEAR'] || ''), genre: isTv ? 'Series' : 'Movie', lang: 'en', rating: 0, seasons: 1, episodesPerSeason: 10, poster: r['#IMG_POSTER'] || '' };
-                if (!isReleasedItem(imdbItem)) return;
                 results.push(imdbItem);
               });
             }
           } catch (e) {}
         }
+        results.sort((a, b) => fuzzyScoreItem(b, cleanQ) - fuzzyScoreItem(a, cleanQ));
         return results;
       }
 
@@ -3022,11 +3188,13 @@
       }
 
       function renderFullSearchPage() {
+        const langF = (document.getElementById('searchLangFilter') || {}).value || 'all';
         const typeF = document.getElementById('searchTypeFilter').value;
         const yearF = document.getElementById('searchYearFilter').value;
         const sortF = document.getElementById('searchSortFilter').value;
 
         let filtered = state.fullSearchResults.filter(item => {
+          if (langF !== 'all' && String(item.lang || '').toLowerCase() !== langF) return false;
           if (typeF !== 'all' && item.type !== typeF) return false;
           const yr = parseInt(item.year || '0', 10);
           if (/^\d{4}$/.test(yearF) && yr !== parseInt(yearF, 10)) return false;
@@ -3077,7 +3245,7 @@
           [...(recRes.results || []), ...(simRes.results || [])].forEach(raw => {
             const item = mapTmdbItem({ ...raw, media_type: seed.type });
             const k = `${item.type}_${item.id}`;
-            if (!item.title || !isReleasedItem(item) || seen.has(k)) return;
+            if (!item.title || seen.has(k)) return;
             seen.add(k);
             related.push(item);
           });
@@ -3280,6 +3448,77 @@
         if (window.lucide) lucide.createIcons();
       }
 
+      const _discoverShelvesCache = {};
+      async function loadDiscoverShelves(mode) {
+        const wrap = document.getElementById('discoverShelvesWrap');
+        const heading = document.getElementById('discoverAllHeading');
+        if (!wrap) return;
+        if (heading) {
+          heading.innerHTML = `<span class="w-1.5 h-5 rounded-full ${mode === 'anime' ? 'bg-blue-400' : (mode === 'shows' ? 'bg-indigo-400' : 'bg-sky-400')}"></span> ${mode === 'anime' ? 'More Anime' : (mode === 'shows' ? 'More TV Shows' : 'Browse All Movies')}`;
+        }
+        if (!hasTmdbAccess()) { wrap.classList.add('hidden'); return; }
+
+        const renderShelves = (shelves) => {
+          wrap.innerHTML = '';
+          shelves.forEach(s => {
+            if (!s.items || s.items.length === 0) return;
+            const sec = document.createElement('div');
+            sec.className = 'space-y-3';
+            sec.innerHTML = `
+              <div>
+                <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                  <span class="w-1.5 h-5 rounded-full ${s.bar}"></span> ${escapeHtml(s.title)}
+                </h2>
+                <p class="text-xs text-zinc-400 mt-0.5 ml-3.5">${escapeHtml(s.sub)}</p>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-7 gap-4"></div>
+            `;
+            const grid = sec.querySelector('.grid');
+            s.items.slice(0, 7).forEach((item, i) => grid.appendChild(createMediaCard(item, i)));
+            wrap.appendChild(sec);
+          });
+          wrap.classList.toggle('hidden', wrap.children.length === 0);
+          if (window.lucide) lucide.createIcons();
+        };
+
+        if (_discoverShelvesCache[mode]) {
+          renderShelves(_discoverShelvesCache[mode]);
+          return;
+        }
+
+        const specs = mode === 'anime'
+          ? [
+              { title: 'Popular Anime', sub: 'Most watched Japanese anime series', bar: 'bg-blue-400', type: 'tv', path: '/discover/tv?with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=1' },
+              { title: 'Top Rated Anime', sub: 'Highest rated anime of all time', bar: 'bg-cyan-400', type: 'tv', path: '/discover/tv?with_genres=16&with_original_language=ja&sort_by=vote_average.desc&vote_count.gte=200&page=1' },
+              { title: 'Anime Movies', sub: 'Acclaimed animated feature films', bar: 'bg-indigo-400', type: 'movie', path: '/discover/movie?with_genres=16&with_original_language=ja&sort_by=popularity.desc&page=1' }
+            ]
+          : mode === 'shows'
+          ? [
+              { title: 'Popular TV Shows', sub: 'Trending series everyone is watching', bar: 'bg-indigo-400', type: 'tv', path: '/tv/popular?page=1' },
+              { title: 'Top Rated Series', sub: 'Highest rated shows worldwide', bar: 'bg-cyan-400', type: 'tv', path: '/tv/top_rated?page=1' },
+              { title: 'On The Air', sub: 'Currently airing episodes', bar: 'bg-emerald-400', type: 'tv', path: '/tv/on_the_air?page=1' }
+            ]
+          : [
+              { title: 'Top Rated Movies', sub: 'Critically acclaimed favorites', bar: 'bg-cyan-400', type: 'movie', path: '/movie/top_rated?page=1' },
+              { title: 'New & Upcoming Releases', sub: 'Fresh cinema & coming soon titles', bar: 'bg-sky-400', type: 'movie', path: '/movie/now_playing?page=1' }
+            ];
+
+        try {
+          const results = await Promise.all(specs.map(async sp => {
+            try {
+              const r = await tmdbFetch(sp.path);
+              if (!r.ok) return { ...sp, items: [] };
+              const d = await r.json();
+              return { ...sp, items: (d.results || []).map(x => mapTmdbItem(x, sp.type)) };
+            } catch (_) {
+              return { ...sp, items: [] };
+            }
+          }));
+          _discoverShelvesCache[mode] = results;
+          if (state.activeTab === mode) renderShelves(results);
+        } catch (_) {}
+      }
+
       function setActiveTab(tabId) {
         document.querySelectorAll('[data-dock-tab]').forEach(b => {
           b.classList.toggle('dock-active', b.getAttribute('data-dock-tab') === tabId);
@@ -3288,10 +3527,63 @@
         const so = document.getElementById('searchOverlay');
         if (so) so.classList.add('hidden');
         document.body.style.overflow = '';
+        const panelTab = (tabId === 'shows' || tabId === 'anime') ? 'discover' : tabId;
         state.activeTab = tabId;
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        const panel = document.getElementById(`tab-${tabId}`);
+        const panel = document.getElementById(`tab-${panelTab}`);
         if (panel) panel.classList.remove('hidden');
+        const dfc = document.getElementById('discoverFilterControls');
+        const gf = document.getElementById('genreFilters');
+        if (dfc) dfc.classList.toggle('hidden', tabId === 'shows' || tabId === 'anime');
+        if (gf) gf.classList.toggle('hidden', tabId === 'shows' || tabId === 'anime');
+        if (tabId === 'discover' || tabId === 'shows' || tabId === 'anime') {
+          loadDiscoverShelves(tabId);
+        }
+        if (tabId === 'shows') {
+          state.type = 'tv';
+          state.genre = 'All';
+          state.language = 'all';
+          state.sort = 'popularity.desc';
+          const tf = document.getElementById('typeFilter');
+          const lf = document.getElementById('languageFilter');
+          const sf = document.getElementById('sortFilter');
+          const dt = document.getElementById('discoverTitle');
+          if (tf) tf.value = 'tv';
+          if (lf) lf.value = 'all';
+          if (sf) sf.value = 'popularity.desc';
+          if (dt) dt.textContent = 'TV Shows & Series';
+          renderGenreFilters();
+          if (hasTmdbAccess()) {
+            state.catalog = [];
+            state.seenKeys = new Set();
+            state.tmdbPage = 1;
+            fetchTmdbPagesBatch(1, 6).then(n => { if (n > 0) state.tmdbPage = 6; });
+          } else {
+            renderBrowseGrid();
+          }
+        } else if (tabId === 'anime') {
+          state.type = 'tv';
+          state.language = 'japanese';
+          state.genre = 'Anime';
+          state.sort = 'popularity.desc';
+          const tf = document.getElementById('typeFilter');
+          const lf = document.getElementById('languageFilter');
+          const sf = document.getElementById('sortFilter');
+          const dt = document.getElementById('discoverTitle');
+          if (tf) tf.value = 'tv';
+          if (lf) lf.value = 'japanese';
+          if (sf) sf.value = 'popularity.desc';
+          if (dt) dt.textContent = 'Anime Series';
+          renderGenreFilters();
+          if (hasTmdbAccess()) {
+            state.catalog = [];
+            state.seenKeys = new Set();
+            state.tmdbPage = 1;
+            fetchTmdbPagesBatch(1, 6).then(n => { if (n > 0) state.tmdbPage = 6; });
+          } else {
+            renderBrowseGrid();
+          }
+        }
         document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => {
           const isMatch = btn.dataset.tab === tabId;
           btn.className = btn.classList.contains('nav-tab')
@@ -3494,6 +3786,58 @@
 
         const indicator = document.getElementById('activeServerIndicator');
         const iframe = document.getElementById('playerIframe');
+        const nrOverlay = document.getElementById('notReleasedOverlay');
+        if (!isReleasedItem(item)) {
+          iframe.src = 'about:blank';
+          if (nrOverlay) {
+            const nrTitle = document.getElementById('notReleasedTitle');
+            const nrSub = document.getElementById('notReleasedSubtitle');
+            const nrTrailer = document.getElementById('notReleasedTrailerBtn');
+            const nrIconWrap = document.getElementById('notReleasedIconWrap');
+            const applyStatusUi = (statusText) => {
+              const st = String(statusText || '').trim();
+              const isCanceled = /cancel/i.test(st);
+              if (nrTitle) nrTitle.textContent = isCanceled ? 'Canceled' : 'Coming Soon';
+              if (nrIconWrap) {
+                nrIconWrap.className = isCanceled
+                  ? 'w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-rose-300 shadow-lg shadow-rose-500/10'
+                  : 'w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300 shadow-lg shadow-amber-500/10';
+                nrIconWrap.innerHTML = isCanceled
+                  ? '<i data-lucide="x-circle" class="w-7 h-7"></i>'
+                  : '<i data-lucide="calendar-clock" class="w-7 h-7"></i>';
+              }
+              if (nrSub) {
+                if (isCanceled) {
+                  nrSub.textContent = 'This title has been canceled and will not be released.';
+                } else {
+                  const parts = [];
+                  if (st && !/released/i.test(st)) parts.push(st);
+                  if (item.releaseDate) parts.push(`Release date: ${item.releaseDate}`);
+                  else if (item.year) parts.push(`Expected: ${item.year}`);
+                  nrSub.textContent = parts.length ? parts.join(' • ') : 'Upcoming release. Check back soon.';
+                }
+              }
+              if (indicator) indicator.textContent = isCanceled ? 'Canceled' : 'Coming Soon';
+              if (window.lucide) lucide.createIcons();
+            };
+            applyStatusUi(item._tmdbStatus || '');
+            if (nrTrailer) nrTrailer.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' official trailer')}`;
+            nrOverlay.classList.remove('hidden');
+            if (!item._tmdbStatus && hasTmdbAccess() && /^\d+$/.test(String(item.id || ''))) {
+              tmdbFetch(`/${item.type}/${encodeURIComponent(item.id)}`)
+                .then(r => r.ok ? r.json() : null)
+                .then(d => {
+                  if (!d || !d.status) return;
+                  item._tmdbStatus = d.status;
+                  if (state.currentItem === item) applyStatusUi(d.status);
+                })
+                .catch(() => {});
+            }
+          }
+          showToast('Coming Soon');
+          return;
+        }
+        if (nrOverlay) nrOverlay.classList.add('hidden');
         if (!item.id) {
           indicator.textContent = 'Finding exact movie...';
           iframe.src = 'about:blank';
@@ -3588,6 +3932,7 @@
         window.removeEventListener('beforeunload', _beforeUnloadGuard);
         document.getElementById('playerModal').classList.add('hidden');
         document.getElementById('playerIframe').src = 'about:blank';
+        const nrO = document.getElementById('notReleasedOverlay'); if (nrO) nrO.classList.add('hidden');
         document.body.style.overflow = '';
       }
 
@@ -3630,8 +3975,8 @@
             document.getElementById('discoverTitle').textContent = 'All Movies & Series';
           }
           document.getElementById('sortFilter').value = state.sort;
-          setActiveTab('discover');
-          if (hasTmdbAccess()) {
+          setActiveTab(mode === 'tv' ? 'shows' : (mode === 'anime' ? 'anime' : 'discover'));
+          if (mode !== 'tv' && mode !== 'anime' && hasTmdbAccess()) {
             state.catalog = [];
             state.seenKeys = new Set();
             state.tmdbPage = 1;
@@ -3707,7 +4052,7 @@
         if (e.target === searchOverlayEl) collapseSearchBar();
       });
 
-      ['searchTypeFilter', 'searchYearFilter', 'searchSortFilter'].forEach(id => {
+      ['searchLangFilter', 'searchTypeFilter', 'searchYearFilter', 'searchSortFilter'].forEach(id => {
         document.getElementById(id).addEventListener('change', renderFullSearchPage);
       });
 
@@ -4091,7 +4436,9 @@
         const homeSlot = document.getElementById('dockHomeSlot');
         if (!dock || !track || !thumb) return;
         const buttons = Array.from(track.querySelectorAll('.ios-dock-btn'));
-        if (buttons.length !== 5) return;
+        if (!buttons.length) return;
+        const count = buttons.length;
+        const maxIdx = count - 1;
 
         let isDragging = false;
         let activeIdx = 0;
@@ -4099,7 +4446,7 @@
 
         function setPercentPos(el, floatIdx, sx = 1, sy = 1) {
           if (!el) return;
-          const clamped = Math.max(0, Math.min(4, floatIdx));
+          const clamped = Math.max(0, Math.min(maxIdx, floatIdx));
           el.style.transform = `translate3d(${clamped * 100}%, 0, 0) scale(${sx}, ${sy})`;
         }
 
@@ -4112,8 +4459,8 @@
 
         function pointerToFloatIdx(clientX) {
           const rect = track.getBoundingClientRect();
-          const colW = rect.width / 5;
-          return Math.max(0, Math.min(4, (clientX - rect.left) / colW - 0.5));
+          const colW = rect.width / count;
+          return Math.max(0, Math.min(maxIdx, (clientX - rect.left) / colW - 0.5));
         }
 
         function setMagnify(idx) {
