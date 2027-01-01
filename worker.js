@@ -1,3 +1,5 @@
+const ALLOWED_ORIGIN = 'https://streams.jbnet.dpdns.org';
+
 function parseKeys(csv) {
   return String(csv || '').split(',').map(k => k.trim()).filter(Boolean);
 }
@@ -15,13 +17,46 @@ function isV4Token(k) {
   return typeof k === 'string' && k.startsWith('eyJ') && k.length > 40;
 }
 
+function isAllowedApiRequest(request) {
+  const origin = request.headers.get('Origin');
+  if (origin) return origin === ALLOWED_ORIGIN;
+
+  const referer = request.headers.get('Referer');
+  if (referer) {
+    try {
+      return new URL(referer).origin === ALLOWED_ORIGIN;
+    } catch {
+      return false;
+    }
+  }
+
+  // Allow same-origin browser fetches if Origin/Referer were stripped by privacy settings
+  const secFetchSite = request.headers.get('Sec-Fetch-Site');
+  return secFetchSite === 'same-origin';
+}
+
 function jsonResponse(body, status = 200, cacheSec = 300) {
   return new Response(body, {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': cacheSec > 0 ? `public, max-age=${cacheSec}` : 'no-store'
+      'Cache-Control': cacheSec > 0 ? `public, max-age=${cacheSec}` : 'no-store',
+      'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+      'Vary': 'Origin',
+      'X-Content-Type-Options': 'nosniff'
     }
+  });
+}
+
+function withSecurityHeaders(response) {
+  const headers = new Headers(response.headers);
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  headers.set('X-Frame-Options', 'SAMEORIGIN');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
   });
 }
 
@@ -29,6 +64,34 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const { pathname, searchParams } = url;
+    const isApiRoute = pathname.startsWith('/api/tmdb/') || pathname === '/api/imdb';
+
+    if (isApiRoute) {
+      if (request.method === 'OPTIONS') {
+        const origin = request.headers.get('Origin');
+        if (origin !== ALLOWED_ORIGIN) {
+          return new Response(null, { status: 403 });
+        }
+        return new Response(null, {
+          status: 204,
+          headers: {
+            'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+            'Access-Control-Allow-Methods': 'GET, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type',
+            'Access-Control-Max-Age': '86400',
+            'Vary': 'Origin'
+          }
+        });
+      }
+
+      if (request.method !== 'GET') {
+        return jsonResponse(JSON.stringify({ error: 'Method not allowed.' }), 405, 0);
+      }
+
+      if (!isAllowedApiRequest(request)) {
+        return jsonResponse(JSON.stringify({ error: 'Forbidden origin.' }), 403, 0);
+      }
+    }
 
     if (pathname.startsWith('/api/tmdb/')) {
       const keys = shuffled(parseKeys(env.TMDB_KEYS));
@@ -89,6 +152,7 @@ export default {
       );
     }
 
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    return withSecurityHeaders(assetRes);
   }
 };
