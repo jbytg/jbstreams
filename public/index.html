@@ -1362,6 +1362,77 @@
         transition: none !important;
       }
     }
+
+    /* ============================================================
+       ROCK-SOLID VIEWPORT LOCK (ZERO SIDEWAYS WOBBLE / OVERFLOW)
+       ============================================================ */
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      position: relative;
+    }
+    header, main, footer, .tab-panel, #tab-browse, #tab-discover, #tab-search, #tab-servers, #tab-channels, #tab-watchlist {
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: clip;
+    }
+    /* Prevent flex/grid children from stretching the viewport wider than 100% */
+    .grid > *,
+    .flex > * {
+      min-width: 0;
+    }
+    /* Keep intentional horizontal rails scrolling strictly INSIDE their own box */
+    .snap-rail,
+    .overflow-x-auto {
+      max-width: 100%;
+      min-width: 0;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+    /* Replace 100vw sizing with 100% so scrollbar width never causes sideways shift */
+    #iosBottomDock {
+      width: min(calc(100% - 24px), 420px) !important;
+      max-width: calc(100% - 24px) !important;
+    }
+    #toast {
+      max-width: calc(100% - 28px) !important;
+    }
+    /* Keep modals, overlays, and fixed layers firmly clipped inside viewport */
+    #playerModal,
+    #playerModal > div,
+    #settingsModal,
+    #searchOverlay,
+    #splashScreen,
+    .apple-ambient,
+    #spotlightHero,
+    .spotlight-carousel {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    /* Prevent long unbroken titles/URLs/badges from forcing horizontal scroll */
+    h1, h2, h3, p, span, a, button {
+      overflow-wrap: break-word;
+    }
+    /* Mobile: lock touch wobble strictly to vertical scrolling on the main page */
+    @media (max-width: 767px) {
+      body {
+        touch-action: pan-y;
+      }
+      #iosBottomDock {
+        touch-action: none;
+      }
+      .poster-card:hover {
+        transform: none !important;
+      }
+      #top10Rail {
+        padding-left: 4px !important;
+        padding-right: 12px !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-obsidian text-zinc-100 antialiased selection:bg-crimson selection:text-white">
