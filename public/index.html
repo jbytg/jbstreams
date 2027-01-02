@@ -497,18 +497,26 @@
     /* Ranked Top 10 Outlined Numerals */
     .top10-num {
       font-family: 'Space Grotesk', 'Inter', sans-serif;
-      font-weight: 800;
-      line-height: 0.82;
-      color: rgba(8, 12, 24, 0.88);
-      -webkit-text-stroke: 2.5px rgba(96, 165, 250, 0.72);
-      text-shadow: 0 0 24px rgba(59, 130, 246, 0.25);
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: rgba(12, 18, 34, 0.92);
+      -webkit-text-stroke: 2px rgba(96, 165, 250, 0.85);
+      text-shadow: 0 4px 18px rgba(59, 130, 246, 0.30);
       user-select: none;
       transition: -webkit-text-stroke-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
     }
+    .top10-item {
+      position: relative;
+      z-index: 1;
+    }
+    .top10-item:hover {
+      z-index: 30;
+    }
     .top10-item:hover .top10-num {
-      -webkit-text-stroke-color: rgba(125, 211, 252, 0.98);
-      color: rgba(56, 189, 248, 0.14);
-      transform: scale(1.06);
+      -webkit-text-stroke-color: rgba(125, 211, 252, 1);
+      color: rgba(56, 189, 248, 0.22);
+      transform: translateX(-2px) scale(1.04);
     }
     .snap-rail {
       scroll-snap-type: x proximity;
@@ -1581,6 +1589,7 @@
           <span>My Library</span>
           <span id="watchlistBadge" class="hidden text-[11px] font-bold px-1.5 py-0.5 rounded-full bg-crimson/20 text-blue-300">0</span>
         </button>
+              <a href="https://tv.jbnet.dpdns.org" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap shrink-0 px-2.5 lg:px-3.5 py-1.5 lg:py-2 rounded-full text-xs lg:text-sm font-semibold text-rose-300 hover:text-white hover:bg-rose-500/20 transition inline-flex items-center gap-1.5" title="Open Live TV"><span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span><span>Live TV</span></a>
       </nav>
 
       <!-- Search Bar with Top-5 Live Dropdown -->
@@ -1605,6 +1614,18 @@
           <i data-lucide="shuffle" class="w-4 h-4 sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0"></i>
           <span class="hidden sm:inline">Surprise Me</span>
         </button>
+
+        <a
+          href="https://tv.jbnet.dpdns.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="md:hidden h-9 w-9 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 hover:text-white flex items-center justify-center shrink-0 transition relative"
+          aria-label="Live TV"
+          title="Open Live TV"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse absolute top-1.5 right-1.5"></span>
+          <i data-lucide="tv" class="w-4 h-4 text-rose-300 shrink-0"></i>
+        </a>
 
         <button
           id="openSettingsBtn"
@@ -1636,6 +1657,7 @@
         <button type="button" data-tab="anime" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">Anime</button>
         <button type="button" data-tab="servers" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">Servers</button>
         <button type="button" data-tab="watchlist" class="nav-tab-mobile px-3 py-2 rounded-lg text-sm font-medium text-left transition">My Library</button>
+        <a href="https://tv.jbnet.dpdns.org" target="_blank" rel="noopener noreferrer" class="col-span-2 px-3 py-2 rounded-lg text-sm font-semibold text-rose-200 bg-rose-500/15 border border-rose-500/30 hover:bg-rose-500/25 transition flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Live TV</span></span><i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
       </div>
     </div>
     <div class="w-full bg-white/[0.04] h-[2px] relative overflow-hidden">
@@ -1654,14 +1676,14 @@
         <div class="spotlight-scrim"></div>
 
         <!-- Prev / Next Arrows -->
-        <button id="spotlightPrev" type="button" aria-label="Previous featured title" class="flex absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
+        <button id="spotlightPrev" type="button" aria-label="Previous featured title" class="flex absolute top-3 right-12 sm:top-1/2 sm:right-auto sm:left-3 sm:-translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
-        <button id="spotlightNext" type="button" aria-label="Next featured title" class="flex absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
+        <button id="spotlightNext" type="button" aria-label="Next featured title" class="flex absolute top-3 right-3 sm:top-1/2 sm:right-3 sm:-translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
 
-        <div class="relative z-10 w-full px-5 py-6 sm:px-9 sm:py-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5">
+        <div class="relative z-10 w-full px-5 pt-14 pb-9 sm:px-9 sm:py-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5">
           <div class="space-y-3 max-w-xl min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/90 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_0_16px_rgba(59,130,246,0.6)]">
@@ -1701,6 +1723,7 @@
 
       <!-- Quick Portal Category Pills -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <a href="https://tv.jbnet.dpdns.org" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-200 hover:text-white transition flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span><span>Live TV</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
         <button id="surpriseMePill" type="button" class="shrink-0 px-4 py-2 rounded-full apple-glass-pill text-xs font-bold text-amber-200 flex items-center gap-1.5">
           <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Surprise Me
         </button>
@@ -1862,13 +1885,13 @@
       <div id="discoverHero" class="gloss-touch spotlight-carousel hidden rounded-3xl border border-blue-500/25 min-h-[260px] sm:min-h-[310px] lg:min-h-[350px] flex items-end relative">
         <img id="discoverHeroBg" src="" alt="" class="spotlight-bg hidden pointer-events-none" />
         <div class="spotlight-scrim"></div>
-        <button id="discoverHeroPrev" type="button" aria-label="Previous title" class="flex absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
+        <button id="discoverHeroPrev" type="button" aria-label="Previous title" class="flex absolute top-3 right-12 sm:top-1/2 sm:right-auto sm:left-3 sm:-translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
           <i data-lucide="chevron-left" class="w-5 h-5"></i>
         </button>
-        <button id="discoverHeroNext" type="button" aria-label="Next title" class="flex absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
+        <button id="discoverHeroNext" type="button" aria-label="Next title" class="flex absolute top-3 right-3 sm:top-1/2 sm:right-3 sm:-translate-y-1/2 z-30 w-8 h-8 sm:w-10 sm:h-10 rounded-full apple-glass-circle text-white items-center justify-center transition pointer-events-auto cursor-pointer">
           <i data-lucide="chevron-right" class="w-5 h-5"></i>
         </button>
-        <div class="relative z-10 w-full px-5 py-6 sm:px-9 sm:py-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5">
+        <div class="relative z-10 w-full px-5 pt-14 pb-9 sm:px-9 sm:py-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-5">
           <div class="space-y-2.5 max-w-xl min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <span id="discoverHeroTag" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/90 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_0_16px_rgba(59,130,246,0.6)]">
@@ -2773,6 +2796,7 @@
           genreIds: Array.isArray(r.genre_ids) ? r.genre_ids : (Array.isArray(r.genres) ? r.genres.map(g => g.id) : []),
           lang: r.original_language || 'en',
           rating: r.vote_average ? Number(r.vote_average) : 0,
+          popularity: r.popularity ? Number(r.popularity) : 0,
           seasons: 1,
           episodesPerSeason: 10,
           poster: r.poster_path ? `https://image.tmdb.org/t/p/w500${r.poster_path}` : '',
@@ -2953,11 +2977,11 @@
         rail.innerHTML = '';
         pool.forEach((item, idx) => {
           const wrap = document.createElement('div');
-          wrap.className = 'top10-item shrink-0 flex items-end cursor-pointer group pl-1 pr-2';
+          wrap.className = 'top10-item shrink-0 flex items-end cursor-pointer group px-1.5 py-2';
           const hasPoster = Boolean(item.poster);
           wrap.innerHTML = `
-            <span class="top10-num text-[76px] sm:text-[96px] -mr-4 sm:-mr-5 z-0">${idx + 1}</span>
-            <div class="poster-card relative z-10 w-[112px] sm:w-[132px] aspect-[2/3] rounded-2xl overflow-hidden bg-surface border border-zinc-800/80 shadow-xl">
+            <span class="top10-num shrink-0 text-[58px] sm:text-[74px] mr-1.5 sm:mr-2 z-0 text-right">${idx + 1}</span>
+            <div class="poster-card relative z-10 group-hover:z-30 w-[112px] sm:w-[132px] aspect-[2/3] rounded-2xl overflow-hidden bg-surface border border-zinc-800/80 shadow-xl transition-all duration-300 group-hover:scale-[1.07] group-hover:-translate-y-1.5 group-hover:border-sky-400/60 group-hover:shadow-[0_18px_36px_-10px_rgba(56,189,248,0.45)]">
               <img src="${item.poster || ''}" alt="${item.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" class="poster-img w-full h-full object-cover ${hasPoster ? '' : 'hidden'}" />
               <div class="poster-fallback w-full h-full flex flex-col items-center justify-center p-2 text-center bg-gradient-to-br from-blue-950/70 to-zinc-950 ${hasPoster ? 'hidden' : ''}">
                 <span class="text-[11px] font-bold text-zinc-200 line-clamp-2">${item.title}</span>
@@ -3268,13 +3292,26 @@
         const simBoost = _cosineSim(_textToVector(q), _itemVector(item)) * 220;
         score += simBoost;
 
-        // Strongly prefer real, playable entries with poster, numeric TMDB ID, overview & rating
+        // Strongly prefer real, recent, high-rated, popular matches with poster & numeric TMDB ID
         if (score > 0) {
-          if (item.poster) score += 120;
-          else score -= 180;
+          if (item.poster) score += 130;
+          else score -= 220;
           if (/^\d+$/.test(String(item.id || ''))) score += 35;
           if (item.overview) score += 25;
-          score += Math.min(30, (item.rating || 0) * 3);
+          // Rating boost (up to +95 for top-rated titles)
+          score += Math.min(95, (item.rating || 0) * 11);
+          // Popularity boost (log-scaled so hit releases beat obscure stubs)
+          score += Math.min(65, Math.log1p(Math.max(0, Number(item.popularity || 0))) * 14);
+          // Recency boost for released titles (newest movies/shows float to the top)
+          const _yr = parseInt(String(item.year || '').slice(0, 4), 10) || 0;
+          const _curYr = new Date().getFullYear();
+          const _age = _yr > 0 ? (_curYr - _yr) : 99;
+          if (_yr > 0 && isReleasedItem(item)) {
+            if (_age <= 1) score += 115;
+            else if (_age <= 3) score += 85;
+            else if (_age <= 5) score += 60;
+            else if (_age <= 10) score += 35;
+          }
         }
         return score;
       }
@@ -3443,7 +3480,9 @@
         const viewAllBtn = document.getElementById('viewAllSearchBtn');
         listEl.innerHTML = '';
 
-        const top5 = hits.slice(0, 5);
+        const top5 = [...hits]
+          .sort((a, b) => fuzzyScoreItem(b, q) - fuzzyScoreItem(a, q))
+          .slice(0, 5);
         if (top5.length === 0) {
           listEl.innerHTML = `<div class="p-4 text-xs text-zinc-400 text-center">No matches yet for "${escapeHtml(q)}"</div>`;
         } else {
