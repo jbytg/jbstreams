@@ -6,7 +6,7 @@
   <title>JB STREAMS — Movies, TV Series &amp; Anime</title>
   <meta name="description" content="JB STREAMS — Stream latest movies, top-rated cinema, TV series, and anime in HD/4K with multi-server playback and smart search." />
   <meta name="keywords" content="JB STREAMS, movies, TV series, anime, streaming portal, latest releases, top rated movies, 4K streams" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noai, noimageai" />
   <meta name="theme-color" content="#040509" />
   <link rel="canonical" href="https://streams.jbnet.dpdns.org/" />
   <meta property="og:type" content="website" />
@@ -2185,14 +2185,10 @@
               <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
               <span id="playerWatchlistLabel">Save</span>
             </button>
-            <a id="playerTrailerLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-zinc-500 text-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition">
-              <i data-lucide="play-circle" class="w-3.5 h-3.5 text-crimson"></i>
-              <span class="hidden sm:inline">Trailer</span>
-            </a>
-            <a id="playerOpenNewTab" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-cyanGlow/15 border border-cyanGlow/40 hover:bg-cyanGlow/25 text-cyan-200 text-xs font-semibold flex items-center gap-1.5 transition">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              <span class="hidden sm:inline">Full Screen</span>
-            </a>
+            <button id="playerShareBtn" type="button" class="px-3 py-2 rounded-xl bg-blue-500/15 border border-blue-400/40 hover:bg-blue-500/25 text-blue-200 text-xs font-semibold flex items-center gap-1.5 transition" aria-label="Share link">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Share</span>
+            </button>
             <button id="closePlayerBtn" type="button" class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700 hover:bg-zinc-800 flex items-center justify-center text-zinc-300 hover:text-white transition" aria-label="Close player">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
@@ -2538,43 +2534,20 @@
         ];
         return orderedNames.map(n => SERVER_CODES[n]).filter(Boolean).join(',');
       }
-
-      const _EP_K = 'SkJTX1YyXzl4NEshbThR';
-      const _epDecode = (b) => {
-        const r = atob(b), k = atob(_EP_K);
-        let o = '';
-        for (let i = 0; i < r.length; i++) o += String.fromCharCode(r.charCodeAt(i) ^ k.charCodeAt(i % k.length));
-        return o;
-      };
-      const _EV = {
-        s1_base: 'IjYnLyUIcBYaXSVGCFkhI2wgKw==',
-        s2_base: 'IjYnLyUIcBYOXS9SH1t/Jy0l',
-        s3_base: 'IjYnLyUIcBYOXS9NBFY6ZDIhMA==',
-        s4_base: 'IjYnLyUIcBYOXS9HDEslZDIhMA==',
-        s5_base: 'IjYnLyUIcBYdWSlECVUwOTY2LXheNlcT',
-        s6_base: 'IjYnLyUIcBYdWSlECRYnIyYhNjBGcVcdQA==',
-        s8_base: 'IjYnLyUIcBYPQzwPG1E1Pyk6cThXKw==',
-        s9_base: 'IjYnLyUIcBYZQT9OCFUzLyZ9MjM=',
-        s10_base: 'IjYnLyUIcBYWTDhJDBYiOiMwOg==',
-        s11_base: 'IjYnLyUIcBYIGj5NGUowOSo8KHhRM0wa',
-        s12_base: 'IjYnLyUIcBYOXS9SGU0yIWwgKw==',
-        s13_base: 'IjYnLyUIcBYOXS9NFBYhOC0=',
-        o_vr: 'PCs3LT9UKw=='
-      };
-      const _AO = ['KCs9ODNTL1A=', 'PCs3LCRR', 'PCs3Mz9cNA==', 'PCs3OTdBKw==', 'Ly8xOjJfPkoMUTk=', 'PCs3LT9UKw==', 'PCs3Kj1b', 'KzcnMDNfPVwc', 'JDogNzc=', 'Py4nLTdBN1YP', 'PCs3LCJHPFI=', 'PCs3My8cL0sX'].map(_epDecode);
+      let _embedFetchSeq = 0;
       const MAIN_SERVERS = [
-        { id: 'server1', code: '01', name: 'Nova', sandboxSafe: true, badge: '4K', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-sky-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-sky-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Built-in multi-source player. Choose quality & streams in video settings.', pingLabel: 'Fast Stream Engine', pingUrl: _epDecode('IjYnLyUIcBYaXSVGCFkhI2wgK3lXMlsdUGRMAk44L21mamY=') },
-        { id: 'server10', code: '02', name: 'Hyperion', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Multi-server player with automatic node fallback, multi-language audio, CC subtitles, and blue theme (TMDB & IMDb).', pingLabel: 'Multi-Server', pingUrl: _epDecode('IjYnLyUIcBYWTDhJDBYiOiMwOnlXMlsdUGRMAk44L21mamYNPFYUWzkcD1QkLw==') },
-        { id: 'server12', code: '03', name: 'Aether', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'VidStuck custom-branded blue player with JB STREAMS loading animation and back button (uses TMDB IDs).', pingLabel: 'JB Branded', pingUrl: _epDecode('IjYnLyUIcBYOXS9SGU0yIWwgK3lXMlsdUGRMAk44L21mamYNPUsZWi9IA19sAAB4DAJgGng1Z21CAlQ+OH9gHW4AGQ9eWCRACVE/LX9ieTRTPFJFQDlUCA==') },
-        { id: 'server3', code: '04', name: 'Pulse', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-indigo-500/20 border-indigo-400/30 text-indigo-200', tagCls: 'bg-indigo-500/20 border-indigo-400/40 text-indigo-300', ring: 'border-indigo-400/60 shadow-lg shadow-indigo-500/15', desc: 'Sleek customizable player with automatic resume (uses TMDB IDs).', pingLabel: 'Direct Embed', pingUrl: _epDecode('IjYnLyUIcBYOXS9NBFY6ZDIhMHlfME8RUWQUWAg=') },
-        { id: 'server4', code: '05', name: 'Vortex', sandboxSafe: false, badge: '1080p', badgeCls: 'bg-sky-500/20 border-sky-400/30 text-sky-200', tagCls: 'bg-sky-500/20 border-sky-400/40 text-sky-300', ring: 'border-sky-400/60 shadow-lg shadow-sky-500/15', desc: 'Fast browser-native player supporting movies, series, and anime.', pingLabel: 'Direct Embed', pingUrl: _epDecode('IjYnLyUIcBYOXS9HDEslZDIhMHlfME8RUWQUWAg=') },
-        { id: 'server5', code: '06', name: 'Atlas', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-200', tagCls: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300', ring: 'border-emerald-400/60 shadow-lg shadow-emerald-500/15', desc: 'Multi-server player supporting movies & TV with custom subtitles.', pingLabel: 'Direct Embed', pingUrl: _epDecode('IjYnLyUIcBYdWSlECVUwOTY2LXheNlcTGyZOG1E0ZXdmbw==') },
-        { id: 'server6', code: '07', name: 'Lyra', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-400/60 shadow-lg shadow-blue-500/15', desc: 'VidRift multi-source player with blue theme, episode drawer, auto-skip intros, audio & subtitle switcher (uses TMDB IDs).', pingLabel: 'VidRift Blue', pingUrl: _epDecode('IjYnLyUIcBYdWSlECRYnIyYhNjBGcVcdQGREAFo0Lm0+MCBbOhZNAXseD0owJCYQMDpdLQRLVnMTCw4=') },
-        { id: 'server8', code: '08', name: 'Echo', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-rose-500/20 border-rose-400/30 text-rose-200', tagCls: 'bg-rose-500/20 border-rose-400/40 text-rose-300', ring: 'border-rose-400/60 shadow-lg shadow-rose-500/15', desc: 'Multi-language player supporting movies, series, and anime (TMDB & IMDb). Switch audio in player settings.', pingLabel: 'Multi-Lang', pingUrl: _epDecode('IjYnLyUIcBYPQzwPG1E1Pyk6cThXKxZKGyZOG1E0ZXdmbw==') },
-        { id: 'server9', code: '09', name: 'Zephyr', sandboxSafe: false, badge: 'Auto', badgeCls: 'bg-amber-500/20 border-amber-400/30 text-amber-200', tagCls: 'bg-amber-500/20 border-amber-400/40 text-amber-300', ring: 'border-amber-400/60 shadow-lg shadow-amber-500/15', desc: 'Fast auto-embed player supporting movies and TV episodes by TMDB or IMDb ID.', pingLabel: 'Direct Embed', pingUrl: _epDecode('IjYnLyUIcBYZQT9OCFUzLyZ9MjMdMlYOXS4OGVU1KG1mamY=') },
-        { id: 'server2', code: '10', name: 'Orion', sandboxSafe: false, badge: '1080p', badgeCls: 'bg-cyan-500/20 border-cyan-400/30 text-cyan-200', tagCls: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300', ring: 'border-cyan-400/60 shadow-lg shadow-cyan-500/15', desc: 'Auto-updating library with 50+ subtitle languages and smooth playback.', pingLabel: 'Direct Embed', pingUrl: _epDecode('IjYnLyUIcBYOXS9SH1t/Jy0lcDNfPVwcGyZOG1E0ZXdmbw==') },
-        { id: 'server11', code: '11', name: 'Apex', sandboxSafe: false, badge: 'Multi-Lang', badgeCls: 'bg-teal-500/20 border-teal-400/30 text-teal-200', tagCls: 'bg-teal-500/20 border-teal-400/40 text-teal-300', ring: 'border-teal-400/60 shadow-lg shadow-teal-500/15', desc: 'Multi-language audio & subtitle player with built-in resume and season/episode picker (uses TMDB IDs; includes ads).', pingLabel: 'Multi-Lang', pingUrl: _epDecode('IjYnLyUIcBYIGj5NGUowOSo8KHhRM0waG3RVAFwzFSs3YmUEbg5MBw==') },
-        { id: 'server13', code: '12', name: 'Solis', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Vidly Aurora player with blue theme, auto-play, start audio language picker, and next-episode button (uses TMDB IDs).', pingLabel: 'Vidly Blue', pingUrl: _epDecode('IjYnLyUIcBYOXS9NFBYhOC18MjlENlxXBXsQXQ1pe30wMDpdLQRLVnMTCw53KzcnMCZePkBFBW1AGFw4JRI6PD1XLQRJ') }
+        { id: 'server1', code: '01', name: 'Nova', sandboxSafe: true, badge: '4K', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-sky-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-sky-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Built-in multi-source player. Choose quality & streams in video settings.', pingLabel: 'Fast Stream Engine' },
+        { id: 'server10', code: '02', name: 'Hyperion', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Multi-server player with automatic node fallback, multi-language audio, CC subtitles, and blue theme (TMDB & IMDb).', pingLabel: 'Multi-Server' },
+        { id: 'server12', code: '03', name: 'Aether', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'VidStuck custom-branded blue player with JB STREAMS loading animation and back button (uses TMDB IDs).', pingLabel: 'JB Branded' },
+        { id: 'server3', code: '04', name: 'Pulse', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-indigo-500/20 border-indigo-400/30 text-indigo-200', tagCls: 'bg-indigo-500/20 border-indigo-400/40 text-indigo-300', ring: 'border-indigo-400/60 shadow-lg shadow-indigo-500/15', desc: 'Sleek customizable player with automatic resume (uses TMDB IDs).', pingLabel: 'Direct Embed' },
+        { id: 'server4', code: '05', name: 'Vortex', sandboxSafe: false, badge: '1080p', badgeCls: 'bg-sky-500/20 border-sky-400/30 text-sky-200', tagCls: 'bg-sky-500/20 border-sky-400/40 text-sky-300', ring: 'border-sky-400/60 shadow-lg shadow-sky-500/15', desc: 'Fast browser-native player supporting movies, series, and anime.', pingLabel: 'Direct Embed' },
+        { id: 'server5', code: '06', name: 'Atlas', sandboxSafe: false, badge: 'HD', badgeCls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-200', tagCls: 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300', ring: 'border-emerald-400/60 shadow-lg shadow-emerald-500/15', desc: 'Multi-server player supporting movies & TV with custom subtitles.', pingLabel: 'Direct Embed' },
+        { id: 'server6', code: '07', name: 'Lyra', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-400/60 shadow-lg shadow-blue-500/15', desc: 'VidRift multi-source player with blue theme, episode drawer, auto-skip intros, audio & subtitle switcher (uses TMDB IDs).', pingLabel: 'VidRift Blue' },
+        { id: 'server8', code: '08', name: 'Echo', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-rose-500/20 border-rose-400/30 text-rose-200', tagCls: 'bg-rose-500/20 border-rose-400/40 text-rose-300', ring: 'border-rose-400/60 shadow-lg shadow-rose-500/15', desc: 'Multi-language player supporting movies, series, and anime (TMDB & IMDb). Switch audio in player settings.', pingLabel: 'Multi-Lang' },
+        { id: 'server9', code: '09', name: 'Zephyr', sandboxSafe: false, badge: 'Auto', badgeCls: 'bg-amber-500/20 border-amber-400/30 text-amber-200', tagCls: 'bg-amber-500/20 border-amber-400/40 text-amber-300', ring: 'border-amber-400/60 shadow-lg shadow-amber-500/15', desc: 'Fast auto-embed player supporting movies and TV episodes by TMDB or IMDb ID.', pingLabel: 'Direct Embed' },
+        { id: 'server2', code: '10', name: 'Orion', sandboxSafe: false, badge: '1080p', badgeCls: 'bg-cyan-500/20 border-cyan-400/30 text-cyan-200', tagCls: 'bg-cyan-500/15 border-cyan-400/40 text-cyan-300', ring: 'border-cyan-400/60 shadow-lg shadow-cyan-500/15', desc: 'Auto-updating library with 50+ subtitle languages and smooth playback.', pingLabel: 'Direct Embed' },
+        { id: 'server11', code: '11', name: 'Apex', sandboxSafe: false, badge: 'Multi-Lang', badgeCls: 'bg-teal-500/20 border-teal-400/30 text-teal-200', tagCls: 'bg-teal-500/20 border-teal-400/40 text-teal-300', ring: 'border-teal-400/60 shadow-lg shadow-teal-500/15', desc: 'Multi-language audio & subtitle player with built-in resume and season/episode picker (uses TMDB IDs; includes ads).', pingLabel: 'Multi-Lang' },
+        { id: 'server13', code: '12', name: 'Solis', sandboxSafe: false, badge: 'Multi', badgeCls: 'bg-blue-500/20 border-blue-400/30 text-blue-200', tagCls: 'bg-blue-500/20 border-blue-400/40 text-blue-300', ring: 'border-blue-500/60 shadow-lg shadow-blue-500/15', desc: 'Vidly Aurora player with blue theme, auto-play, start audio language picker, and next-episode button (uses TMDB IDs).', pingLabel: 'Vidly Blue' }
       ];
       const MAIN_SERVER_ORDER = MAIN_SERVERS.map(s => s.id);
       const MAIN_SERVER_LABELS = Object.fromEntries(MAIN_SERVERS.map(s => [s.id, s.name]));
@@ -2589,79 +2562,24 @@
         if (_fallbackAbort) { try { _fallbackAbort.abort(); } catch (_) {} _fallbackAbort = null; }
       }
 
-      function buildEmbedUrl(item, season, episode) {
+      function buildEmbedApiUrl(item, season, episode) {
         const rawId = String(item.id).trim();
-        const cleanId = encodeURIComponent(rawId);
         const s = Math.max(1, parseInt(season || 1, 10));
         const e = Math.max(1, parseInt(episode || 1, 10));
-        if (state.mainServer === 'server2') {
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s2_base)}/embed/tv/${cleanId}/${s}/${e}`
-            : `${_epDecode(_EV.s2_base)}/embed/movie/${cleanId}`;
+        const params = new URLSearchParams({
+          srv: state.mainServer,
+          type: item.type === 'tv' ? 'tv' : 'movie',
+          id: rawId,
+          s: String(s),
+          e: String(e)
+        });
+        if (item.tmdbId) params.set('tmdbId', String(item.tmdbId).trim());
+        if (state.mainServer === 'server6' && item.title) params.set('title', String(item.title));
+        if (state.mainServer === 'server1') {
+          const srvParam = getOrderedServerParam();
+          if (srvParam) params.set('servers', srvParam);
         }
-        if (state.mainServer === 'server3') {
-          const vlId = encodeURIComponent(String(item.tmdbId || rawId).trim());
-          const vlParams = 'primaryColor=3b82f6&secondaryColor=1e3a8a&iconColor=e0f2fe&title=true&poster=true&autoplay=true';
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s3_base)}/tv/${vlId}/${s}/${e}?${vlParams}`
-            : `${_epDecode(_EV.s3_base)}/movie/${vlId}?${vlParams}`;
-        }
-        if (state.mainServer === 'server4') {
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s4_base)}/tv/${cleanId}/${s}/${e}`
-            : `${_epDecode(_EV.s4_base)}/movie/${cleanId}`;
-        }
-        if (state.mainServer === 'server5') {
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s5_base)}/tv/${cleanId}/${s}/${e}`
-            : `${_epDecode(_EV.s5_base)}/movie/${cleanId}`;
-        }
-        if (state.mainServer === 'server6') {
-          const vrId = /^\d+$/.test(String(item.tmdbId || '')) ? String(item.tmdbId) : cleanId;
-          const titleQs = item.title ? `&title=${encodeURIComponent(item.title)}` : '';
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s6_base)}/embed/tv/${encodeURIComponent(vrId)}/${s}/${e}?brandColor=3b82f6&autoskip=1${titleQs}`
-            : `${_epDecode(_EV.s6_base)}/embed/movie/${encodeURIComponent(vrId)}?brandColor=3b82f6&autoskip=1${titleQs}`;
-        }        if (state.mainServer === 'server8') {
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s8_base)}/2/tv/${cleanId}/${s}/${e}`
-            : `${_epDecode(_EV.s8_base)}/2/movie/${cleanId}`;
-        }
-        if (state.mainServer === 'server9') {
-          const isImdb = /^tt\d+$/i.test(rawId);
-          const idType = isImdb ? 'imdb' : 'tmdb';
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s9_base)}/tv/${idType}/${cleanId}-${s}-${e}`
-            : `${_epDecode(_EV.s9_base)}/movie/${idType}/${cleanId}`;
-        }
-        if (state.mainServer === 'server10') {
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s10_base)}/embed/tv/${cleanId}/${s}/${e}?color=blue&disable_app_ad=true&autoplayNext=true`
-            : `${_epDecode(_EV.s10_base)}/embed/movie/${cleanId}?color=blue&disable_app_ad=true`;
-        }
-        if (state.mainServer === 'server12') {
-          const vsId = /^\d+$/.test(String(item.tmdbId || '')) ? String(item.tmdbId) : cleanId;
-          const vsParams = 'branding=JB+STREAMS&color=3B82F6&loading=1&back=true';
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s12_base)}/embed/tv/${encodeURIComponent(vsId)}/${s}/${e}?${vsParams}`
-            : `${_epDecode(_EV.s12_base)}/embed/movie/${encodeURIComponent(vsId)}?${vsParams}`;
-        }
-        if (state.mainServer === 'server13') {
-          const vlId = /^\d+$/.test(String(item.tmdbId || '')) ? String(item.tmdbId) : cleanId;
-          const vlParams = 'color=3b82f6&autoplay=1&audioPicker=1';
-          return item.type === 'tv'
-            ? `${_epDecode(_EV.s13_base)}/tv/${encodeURIComponent(vlId)}/${s}/${e}?${vlParams}`
-            : `${_epDecode(_EV.s13_base)}/movie/${encodeURIComponent(vlId)}?${vlParams}`;
-        }
-        if (state.mainServer === 'server11') {
-          const usId = /^\d+$/.test(String(item.tmdbId || '')) ? String(item.tmdbId) : cleanId;
-          return `${_epDecode(_EV.s11_base)}/?tmdb_id=${encodeURIComponent(usId)}`;
-        }
-        const srvParam = getOrderedServerParam();
-        const qs = srvParam ? `${PLAYER_PARAMS}&servers=${srvParam}` : PLAYER_PARAMS;
-        return item.type === 'tv'
-          ? `${_epDecode(_EV.s1_base)}/embed/tv/${cleanId}/${s}/${e}?${qs}`
-          : `${_epDecode(_EV.s1_base)}/embed/movie/${cleanId}?${qs}`;
+        return `/api/embed?${params.toString()}`;
       }
 
       function isInWatchlist(item) {
@@ -4188,7 +4106,7 @@
         document.getElementById('playerTitle').textContent = item.title;
         document.getElementById('playerTypeBadge').textContent = item.type === 'tv' ? 'Series' : 'Movie';
         document.getElementById('playerMetaBadge').textContent = [item.year, item.genre, item.rating ? `★ ${Number(item.rating).toFixed(1)}` : ''].filter(Boolean).join(' • ');
-        document.getElementById('playerTrailerLink').href = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' official trailer')}`;
+        syncUrlWithPlayer(item, state.currentSeason, state.currentEpisode);
         const epWrap = document.getElementById('playerEpisodeControls');
         if (item.type === 'tv') {
           epWrap.classList.remove('hidden');
@@ -4419,37 +4337,60 @@
         }
 
         applyPopupShield();
-        const url = buildEmbedUrl(item, state.currentSeason, state.currentEpisode);
-        iframe.src = url;
-        document.getElementById('playerOpenNewTab').href = url;
-        indicator.textContent = `Server: ${MAIN_SERVER_LABELS[state.mainServer]}`;
+        const seq = ++_embedFetchSeq;
+        const apiUrl = buildEmbedApiUrl(item, state.currentSeason, state.currentEpisode);
+        const srvLabel = MAIN_SERVER_LABELS[state.mainServer];
+        syncUrlWithPlayer(item, state.currentSeason, state.currentEpisode);
+        indicator.textContent = `Server: ${srvLabel} • Connecting...`;
+        iframe.src = 'about:blank';
 
         let frameLoaded = false;
         iframe.onload = () => {
+          if (seq !== _embedFetchSeq || iframe.src === 'about:blank') return;
           frameLoaded = true;
           cancelAutoFallback();
         };
         iframe.onerror = () => {
+          if (seq !== _embedFetchSeq) return;
           if (state.autoFallback) jumpToNextMainServer('failed to load');
         };
 
         if (state.autoFallback && !isManual) {
           _fallbackTimer = setTimeout(() => {
-            if (!frameLoaded && state.autoFallback && state.currentItem) {
+            if (seq === _embedFetchSeq && !frameLoaded && state.autoFallback && state.currentItem) {
               jumpToNextMainServer('timed out');
             }
           }, 25000);
         }
+
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        _fallbackAbort = ctrl;
+        fetch(apiUrl, { cache: 'no-store', signal: ctrl?.signal })
+          .then(res => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+          })
+          .then(data => {
+            if (seq !== _embedFetchSeq || !state.currentItem) return;
+            if (!data || !data.url) throw new Error('Missing URL');
+            iframe.src = data.url;
+            indicator.textContent = `Server: ${srvLabel}`;
+          })
+          .catch((err) => {
+            if (seq !== _embedFetchSeq || (err && err.name === 'AbortError')) return;
+            indicator.textContent = `Server: ${srvLabel} • Unavailable`;
+            if (state.autoFallback) jumpToNextMainServer('failed to resolve');
+          });
       }
 
       window.addEventListener('message', (event) => {
         if (!state.autoFallback || !state.currentItem) return;
         const modal = document.getElementById('playerModal');
         if (!modal || modal.classList.contains('hidden')) return;
-        const origin = String(event.origin || '').toLowerCase();
-        if (!_AO.some((h) => origin.includes(h))) return;
+        const activeFrame = document.getElementById('playerIframe');
+        if (!activeFrame || event.source !== activeFrame.contentWindow) return;
         const payload = event.data;
-        if (origin.includes(_epDecode(_EV.o_vr)) && payload && typeof payload === 'object') {
+        if (payload && typeof payload === 'object') {
           if (payload.type === 'vidrift:wont-play') {
             jumpToNextMainServer('reported unavailable');
             return;
@@ -4509,10 +4450,106 @@
         document.getElementById('playerIframe').src = 'about:blank';
         const nrO = document.getElementById('notReleasedOverlay'); if (nrO) nrO.classList.add('hidden');
         document.body.style.overflow = '';
+        try {
+          if (window.location.search && new URLSearchParams(window.location.search).has('id')) {
+            history.replaceState(null, '', window.location.pathname);
+          }
+        } catch (_) {}
+      }
+
+      function buildShareUrl(item, season = 1, episode = 1) {
+        const base = window.location.origin + window.location.pathname;
+        const type = item.type === 'tv' ? 'tv' : 'movie';
+        const params = new URLSearchParams({ type, id: String(item.tmdbId || item.id).trim() });
+        if (type === 'tv') {
+          params.set('s', String(Math.max(1, parseInt(season || 1, 10))));
+          params.set('e', String(Math.max(1, parseInt(episode || 1, 10))));
+        }
+        return `${base}?${params.toString()}`;
+      }
+
+      function syncUrlWithPlayer(item, season = 1, episode = 1) {
+        if (!item || !item.id) return;
+        try {
+          const shareUrl = buildShareUrl(item, season, episode);
+          const u = new URL(shareUrl);
+          history.replaceState(null, '', u.pathname + u.search);
+        } catch (_) {}
+      }
+
+      async function shareCurrentTitle() {
+        const item = state.currentItem;
+        if (!item) return;
+        const url = buildShareUrl(item, state.currentSeason, state.currentEpisode);
+        const titleText = item.type === 'tv'
+          ? `${item.title} (S${state.currentSeason} E${state.currentEpisode}) — JB STREAMS`
+          : `${item.title} — JB STREAMS`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: titleText, text: `Watch ${titleText}`, url });
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('Share link copied!');
+        } catch (_) {
+          const tmp = document.createElement('textarea');
+          tmp.value = url;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          try { document.execCommand('copy'); showToast('Share link copied!'); }
+          catch (e) { showToast('Could not copy link.'); }
+          document.body.removeChild(tmp);
+        }
+      }
+
+      async function openSharedLinkFromUrl() {
+        let params;
+        try { params = new URLSearchParams(window.location.search); } catch (_) { return; }
+        const sharedId = (params.get('id') || '').trim();
+        if (!sharedId) return;
+        const sharedType = params.get('type') === 'tv' ? 'tv' : 'movie';
+        const sharedSeason = Math.max(1, parseInt(params.get('s') || '1', 10) || 1);
+        const sharedEpisode = Math.max(1, parseInt(params.get('e') || '1', 10) || 1);
+
+        try {
+          if (hasTmdbAccess()) {
+            const res = await tmdbFetch(`/${sharedType}/${encodeURIComponent(sharedId)}`);
+            if (res && res.ok) {
+              const data = await res.json();
+              if (data && data.id) {
+                const item = mapTmdbItem(data, sharedType);
+                openPlayer(item, sharedSeason, sharedEpisode);
+                return;
+              }
+            }
+          }
+        } catch (_) {}
+
+        // Fallback if offline or TMDB details fail to load
+        openPlayer({
+          id: sharedId,
+          tmdbId: /^\d+$/.test(sharedId) ? sharedId : '',
+          type: sharedType,
+          title: sharedType === 'tv' ? `Series #${sharedId}` : `Movie #${sharedId}`,
+          year: '',
+          genre: '',
+          rating: 0,
+          poster: '',
+          backdrop: '',
+          overview: ''
+        }, sharedSeason, sharedEpisode);
       }
 
       // Events
       document.getElementById('brandBtn').addEventListener('click', () => { collapseSearchBar(); setActiveTab('browse'); });
+      const _shareBtn = document.getElementById('playerShareBtn');
+      if (_shareBtn) _shareBtn.addEventListener('click', shareCurrentTitle);
       document.getElementById('searchBackHomeBtn').addEventListener('click', () => { collapseSearchBar(); setActiveTab('browse'); });
       document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
       document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach(btn => btn.addEventListener('click', () => setActiveTab(btn.dataset.tab)));
@@ -5173,15 +5210,17 @@
           const el = document.getElementById(`ping_${s.id}`);
           window._mainPingTexts[s.id] = `${s.pingLabel} • Checking...`;
           if (el) el.textContent = window._mainPingTexts[s.id];
-          const sep = s.pingUrl.includes('?') ? '&' : '?';
-          const t0 = performance.now();
           const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(() => ctrl.abort(), 4500) : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
           try {
-            await fetch(`${s.pingUrl}${sep}_t=${t}`, { mode: 'no-cors', cache: 'no-store', signal: ctrl?.signal });
+            const res = await fetch(`/api/ping?srv=${encodeURIComponent(s.id)}&_t=${t}`, { cache: 'no-store', signal: ctrl?.signal });
             if (timer) clearTimeout(timer);
-            const ms = Math.max(1, Math.round(performance.now() - t0));
-            window._mainPingTexts[s.id] = `${s.pingLabel} • ${ms} ms`;
+            const data = await res.json();
+            if (data && data.ok) {
+              window._mainPingTexts[s.id] = `${s.pingLabel} • ${data.ms} ms`;
+            } else {
+              window._mainPingTexts[s.id] = `${s.pingLabel} • Timeout / Blocked`;
+            }
           } catch (e) {
             if (timer) clearTimeout(timer);
             window._mainPingTexts[s.id] = `${s.pingLabel} • Timeout / Blocked`;
@@ -5202,7 +5241,7 @@
           await Promise.all(MAIN_SERVERS.map(s => pingServer(s, t)));
           btn.disabled = false;
           btn.classList.remove('opacity-70');
-          showToast('Checked all 10 server response times');
+          showToast('Checked all 12 server response times');
         }
 
         btn.addEventListener('click', runSpeedChecks);
@@ -5383,6 +5422,7 @@
       if (hasTmdbAccess()) fetchTmdbPagesBatch(1, 6).then(n => { if (n > 0) state.tmdbPage = 6; });
       else renderBrowseGrid();
       if (window.lucide) lucide.createIcons();
+      openSharedLinkFromUrl();
     })();
   </script>
 </body>
